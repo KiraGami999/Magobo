@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { buttonVariants } from '@/components/ui/button';
 import { GigCard } from '@/components/magobo/gig-card';
+import { MagoboMap } from '@/components/magobo/magobo-map';
 import { MARKETING_CATEGORIES } from '@/lib/marketing-categories';
 import { discoverGigs } from '@/server/services/gig.service';
 import { cn } from '@/lib/utils';
@@ -68,11 +69,33 @@ export default async function Home() {
 
   return (
     <div className="bg-background flex flex-1 flex-col">
+      <section className="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-2 lg:px-8">
+        <div>
+          <p className="text-primary text-xs font-semibold tracking-[0.18em] uppercase">Hire local · see nearby</p>
+          <h1 className="mt-3 max-w-xl text-3xl font-semibold tracking-tight sm:text-5xl">
+            A gig marketplace with people on the map
+          </h1>
+          <p className="text-muted-foreground mt-4 max-w-xl text-base sm:text-lg">
+            Post work, browse verified providers, and hire on-platform — then open the map to see who is offering
+            or requesting gigs in your city, as avatars, not live GPS.
+          </p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Link href="/map" className={buttonVariants({ size: 'lg' })}>
+              Open the map
+            </Link>
+            <Link href="/gigs" className={buttonVariants({ size: 'lg', variant: 'outline' })}>
+              Browse gigs
+            </Link>
+          </div>
+        </div>
+        <MagoboMap compact />
+      </section>
+
       <section id="categories" className="mx-auto w-full max-w-6xl scroll-mt-24 px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         <p className="text-primary text-xs font-semibold tracking-[0.18em] uppercase">Explore</p>
-        <h1 className="mt-3 max-w-2xl text-3xl font-semibold tracking-tight sm:text-5xl">
+        <h2 className="mt-3 max-w-2xl text-3xl font-semibold tracking-tight sm:text-5xl">
           Every kind of work, in one marketplace
-        </h1>
+        </h2>
         <p className="text-muted-foreground mt-4 max-w-xl text-base sm:text-lg">
           Nine categories covering hundreds of services — each provider verified, rated and reviewable.
         </p>
@@ -93,7 +116,7 @@ export default async function Home() {
                   <span className="text-muted-foreground text-xs">{category.servicesLabel}</span>
                 </div>
                 <div>
-                  <h2 className="font-semibold">{category.name}</h2>
+                  <h3 className="font-semibold">{category.name}</h3>
                   <p className="text-muted-foreground mt-1 text-sm">{category.description}</p>
                 </div>
               </Link>

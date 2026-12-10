@@ -12,6 +12,14 @@ describe('updateUserProfileSchema', () => {
     expect(result.success).toBe(true);
   });
 
+  it('accepts map visibility opt-in', () => {
+    const result = updateUserProfileSchema.safeParse({
+      location: { city: 'Blantyre' },
+      mapVisible: true,
+    });
+    expect(result.success).toBe(true);
+  });
+
   it('rejects too many skills', () => {
     const result = updateUserProfileSchema.safeParse({
       skills: Array.from({ length: 31 }, (_, i) => `skill-${i}`),

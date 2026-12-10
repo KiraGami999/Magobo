@@ -6,7 +6,7 @@ const FOOTER_COLUMNS = [
     title: 'Marketplace',
     links: [
       { href: '/gigs', label: 'Browse gigs' },
-      { href: '/#categories', label: 'Categories' },
+      { href: '/map', label: 'Local map' },
       { href: '/gigs/new', label: 'Post a gig' },
     ],
   },

@@ -534,3 +534,32 @@ Unit tests for notification schemas and href resolution. Typecheck, lint, and Vi
 ## Testing
 
 Typecheck, lint, and Vitest pass. Manual verification recommended at 320 / 375 / 768 / 1024 / 1440px.
+
+---
+
+# Map discovery — Fiverr marketplace + Snap-style local map
+
+Magobo is a local gig marketplace first (post, discover, propose, hire, message, complete). The map is a **discovery surface on top of that**, not a live social GPS feed.
+
+## Product rules
+
+- **Fiverr-like:** categories, open gigs, public profiles, ratings, on-platform hire.
+- **Snap Map-like:** opted-in people appear as avatars on a Malawi map; open gigs appear as separate pins.
+- **Privacy:** appearance is **opt-in** (`UserProfile.mapVisible`). Pins use **city centroids + stable jitter**, never stored `locationLat`/`locationLng`, never live GPS. Public profile/gig APIs return `lat`/`lng` as `null`.
+- **Not live tracking:** v1 is city presence, not Snapchat ghost-mode or friend-only sharing.
+
+## Architecture
+
+- **`maps.provider.ts`** — geocode known Malawi cities, jitter, default view. Swap for Mapbox/Google later without touching routes.
+- **`map.service.ts`** — lists opted-in `ACTIVE` users and `RECEIVING_PROPOSALS` gigs that have a geocodable city. Caps at 200 pins.
+- **`GET /api/map?kind=all|people|gigs&city=`** — public discovery envelope `{ map: { view, pins } }`.
+- **Web:** `/map` full map + homepage compact preview (`MagoboMap` — projected Malawi canvas with avatar pins, no live GPS).
+- **Mobile:** `/map` city-grouped list of the same pins.
+- **Profile:** “Show me on the Magobo map” requires a city.
+
+## Explicitly deferred
+
+- Live GPS / background location.
+- Friend-only or ghost-mode visibility.
+- Street-level job-site pins.
+- A paid maps vendor (Mapbox/Google) — the interface is ready.

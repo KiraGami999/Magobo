@@ -13,9 +13,9 @@ import { cn } from '@/lib/utils';
 
 const PUBLIC_LINKS = [
   { href: '/gigs', label: 'Browse gigs' },
+  { href: '/map', label: 'Map' },
   { href: '/#categories', label: 'Categories' },
   { href: '/#how-it-works', label: 'How it works' },
-  { href: '/#trust', label: 'Trust & safety' },
 ] as const;
 
 type AppLink = { href: string; label: string };
@@ -73,7 +73,11 @@ export function SiteHeader() {
             <Link
               key={link.href}
               href={link.href}
-              className={navLinkClass(pathname === link.href || (link.href === '/gigs' && pathname.startsWith('/gigs')))}
+              className={navLinkClass(
+                pathname === link.href ||
+                  (link.href === '/gigs' && pathname.startsWith('/gigs')) ||
+                  (link.href === '/map' && pathname.startsWith('/map')),
+              )}
             >
               {link.label}
             </Link>

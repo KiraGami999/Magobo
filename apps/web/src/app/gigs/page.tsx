@@ -59,11 +59,16 @@ function GigsBrowsePage() {
 
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-8 sm:px-6 lg:px-8">
-      <div>
-        <h1 className="text-3xl font-semibold tracking-tight">Browse gigs</h1>
-        <p className="text-muted-foreground mt-2 text-sm sm:text-base">
-          Find local work from verified posters across Malawi.
-        </p>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h1 className="text-3xl font-semibold tracking-tight">Browse gigs</h1>
+          <p className="text-muted-foreground mt-2 text-sm sm:text-base">
+            Find local work from verified posters across Malawi — or see people nearby on the map.
+          </p>
+        </div>
+        <Link href="/map" className={buttonVariants({ variant: 'outline', size: 'sm' })}>
+          Open map
+        </Link>
       </div>
 
       <form

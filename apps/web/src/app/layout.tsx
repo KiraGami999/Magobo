@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     template: '%s | Magobo',
   },
   description:
-    'Magobo connects individuals, freelancers, and businesses to post gigs, hire service providers, and get paid — safely, transparently, and entirely on-platform.',
+    'Magobo is a local gig marketplace with a live map of people nearby. Post gigs, hire verified providers, and keep the work on-platform.',
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {

@@ -43,9 +43,11 @@ export function toPublicUserProfile(
       city: profile.locationCity,
       region: profile.locationRegion,
       country: profile.locationCountry,
-      lat: profile.locationLat,
-      lng: profile.locationLng,
+      // Exact GPS is never exposed — the public map uses city-level jittered pins.
+      lat: null,
+      lng: null,
     },
+    mapVisible: profile.mapVisible,
     yearsOfExperience: profile.yearsOfExperience,
     availability: profile.availability,
     skills: profile.skills,

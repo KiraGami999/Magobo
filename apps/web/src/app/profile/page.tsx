@@ -26,6 +26,7 @@ export default function ProfilePage() {
   const [bio, setBio] = useState("");
   const [city, setCity] = useState("");
   const [skills, setSkills] = useState("");
+  const [mapVisible, setMapVisible] = useState(false);
   const [saving, setSaving] = useState(false);
 
   const load = useCallback(async () => {
@@ -46,6 +47,7 @@ export default function ProfilePage() {
     setBio(profileRes.data.profile.userProfile?.bio ?? "");
     setCity(profileRes.data.profile.userProfile?.location.city ?? "");
     setSkills(profileRes.data.profile.userProfile?.skills.join(", ") ?? "");
+    setMapVisible(profileRes.data.profile.userProfile?.mapVisible ?? false);
     if (categoriesRes.success) setCategories(categoriesRes.data.categories);
     setLoading(false);
   }, []);
@@ -76,6 +78,7 @@ export default function ProfilePage() {
     const parsed = updateUserProfileSchema.safeParse({
       bio,
       location: { city: city || undefined },
+      mapVisible,
       skills: skills
         .split(",")
         .map((s) => s.trim())
@@ -145,8 +148,27 @@ export default function ProfilePage() {
                 <Input id="bio" value={bio} onChange={(e) => setBio(e.target.value)} />
               </FormField>
               <FormField id="city" label="City">
-                <Input id="city" value={city} onChange={(e) => setCity(e.target.value)} />
+                <Input
+                  id="city"
+                  value={city}
+                  onChange={(e) => setCity(e.target.value)}
+                  placeholder="Lilongwe, Blantyre, Mzuzu…"
+                />
               </FormField>
+              <label className="flex min-h-11 items-start gap-3 rounded-xl border p-3 text-sm">
+                <input
+                  type="checkbox"
+                  className="mt-1 size-4"
+                  checked={mapVisible}
+                  onChange={(e) => setMapVisible(e.target.checked)}
+                />
+                <span>
+                  <span className="font-medium">Show me on the Magobo map</span>
+                  <span className="text-muted-foreground mt-1 block">
+                    Others see an avatar in your city — not your exact location, and only after you opt in.
+                  </span>
+                </span>
+              </label>
               <FormField id="skills" label="Skills (comma-separated)">
                 <Input id="skills" value={skills} onChange={(e) => setSkills(e.target.value)} />
               </FormField>

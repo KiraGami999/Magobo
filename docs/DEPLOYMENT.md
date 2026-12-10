@@ -34,10 +34,13 @@ If you connected Neon to Vercel in the Neon dashboard, these may appear automati
 
 | Neon sets on Vercel | Used for |
 |---------------------|----------|
-| `POSTGRES_PRISMA_URL` | Runtime queries (→ `DATABASE_URL`) |
+| `POSTGRES_URL` | Runtime + fallback pooled URL (`postgres://`) |
 | `POSTGRES_URL_NON_POOLING` | Migrations at build (→ `DIRECT_URL`) |
+| `POSTGRES_PRISMA_URL` | Often `prisma+postgres://` (Accelerate) — **ignored for migrate** |
 
-The build script (`packages/db/scripts/migrate-deploy.mjs`) maps those names. You still need **both** a pooled and a direct string available — if the build fails with **P1001**, open [console.neon.tech](https://console.neon.tech), wake the project, and confirm **Direct connection** works.
+The build script maps only **`postgres://` / `postgresql://`** URLs. If migrate fails with **P1013** (“scheme is not recognized”), `DATABASE_URL` is an Accelerate URL. Fix: set `DATABASE_URL` and `DIRECT_URL` to Neon **Connect** strings that start with `postgresql://`, or rely on `POSTGRES_URL` + `POSTGRES_URL_NON_POOLING`.
+
+If the build fails with **P1001**, wake the project at [console.neon.tech](https://console.neon.tech) and confirm the **Direct connection** works.
 
 ### Neon connection details (manual setup)
 

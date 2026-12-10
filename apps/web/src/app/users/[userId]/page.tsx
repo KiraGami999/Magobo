@@ -59,6 +59,14 @@ export default function PublicUserProfilePage() {
           {profile.businessProfile && (
             <p className="text-muted-foreground text-sm">{profile.businessProfile.businessName}</p>
           )}
+          {profile.userProfile?.mapVisible && profile.userProfile.location.city ? (
+            <p className="text-muted-foreground text-sm">
+              On the Magobo map in {profile.userProfile.location.city}.{' '}
+              <Link href="/map" className="text-primary font-medium underline-offset-4 hover:underline">
+                View map
+              </Link>
+            </p>
+          ) : null}
         </div>
         <Link href="/gigs" className={buttonVariants({ variant: 'ghost', size: 'sm' })}>
           Back

@@ -14,6 +14,7 @@ export const locationSchema = z.object({
 export const updateUserProfileSchema = z.object({
   bio: z.string().trim().max(2000).optional(),
   location: locationSchema.optional(),
+  mapVisible: z.boolean().optional(),
   yearsOfExperience: z.coerce.number().int().min(0).max(80).optional(),
   availability: availabilitySchema.optional(),
   skills: z.array(z.string().trim().min(1).max(80)).max(30).optional(),

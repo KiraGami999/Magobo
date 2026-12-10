@@ -29,6 +29,8 @@ export interface PublicUserProfile extends PublicTrustStats {
   bio: string | null;
   photoUrl: string | null;
   location: PublicLocation;
+  /** Whether this person opted in to city-level presence on the Magobo map. */
+  mapVisible: boolean;
   yearsOfExperience: number | null;
   availability: string;
   skills: string[];

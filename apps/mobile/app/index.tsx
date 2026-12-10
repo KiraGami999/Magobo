@@ -24,6 +24,9 @@ export default function HomeScreen() {
               <Link href="/gigs" asChild>
                 <PrimaryButton label="Browse gigs" variant="outline" />
               </Link>
+              <Link href="/map" asChild>
+                <PrimaryButton label="Nearby map" variant="outline" />
+              </Link>
               {user.roles.includes('SERVICE_PROVIDER') && (
                 <Link href="/proposals" asChild>
                   <PrimaryButton label="My proposals" variant="outline" />
@@ -47,6 +50,9 @@ export default function HomeScreen() {
               </Link>
               <Link href="/(auth)/login" asChild>
                 <PrimaryButton label="Log in" variant="outline" />
+              </Link>
+              <Link href="/map" asChild>
+                <PrimaryButton label="See who's nearby" variant="outline" />
               </Link>
             </>
           )}

@@ -109,6 +109,12 @@ export async function updateUserProfile(userId: string, input: UpdateUserProfile
     }
   }
 
+  const existing = await prisma.userProfile.findUniqueOrThrow({ where: { userId } });
+  const nextCity = input.location?.city ?? existing.locationCity;
+  if (input.mapVisible === true && !nextCity?.trim()) {
+    throw new ValidationError('Add your city before appearing on the Magobo map.');
+  }
+
   const profile = await prisma.$transaction(async (tx) => {
     const updated = await tx.userProfile.update({
       where: { userId },
@@ -120,8 +126,7 @@ export async function updateUserProfile(userId: string, input: UpdateUserProfile
         locationCity: input.location?.city,
         locationRegion: input.location?.region,
         locationCountry: input.location?.country,
-        locationLat: input.location?.lat,
-        locationLng: input.location?.lng,
+        mapVisible: input.mapVisible,
       },
     });
 
