@@ -16,23 +16,23 @@ import { cn } from '@/lib/utils';
 const STEPS = [
   {
     n: '01',
-    title: 'Post a gig',
-    body: 'Describe the work, budget and location. Publishing is free.',
+    title: 'Post a Gobo',
+    body: 'A Gobo is a job — city, budget in MWK, what you need done.',
   },
   {
     n: '02',
-    title: 'Get proposals',
-    body: 'Verified providers quote, negotiate and message you on Magobo.',
+    title: 'Compare people',
+    body: 'See luso next to ukatswiri. Ratings and reviews sit on the avatar CV.',
   },
   {
     n: '03',
-    title: 'Hire & manage',
-    body: 'Award the gig, track milestones and request revisions in one place.',
+    title: 'Gobo Chat',
+    body: 'Talk on Magobo. The Chatbox keeps hiring off WhatsApp.',
   },
   {
     n: '04',
-    title: 'Pay securely',
-    body: 'Keep payment conversations on-platform until escrow is live.',
+    title: 'Finish the Gobo',
+    body: 'Milestones, ratings, then the next Gobo. Subscriptions boost who is seen.',
   },
 ];
 
@@ -49,13 +49,13 @@ const TRUST_ITEMS = [
   },
   {
     icon: MessageCircle,
-    title: 'On-platform chat',
-    body: 'Negotiation, files and revisions stay in Magobo so both sides have a record.',
+    title: 'Gobo Chat',
+    body: 'Negotiation, files and revisions stay in the Chatbox so both sides have a record.',
   },
   {
     icon: ClipboardList,
     title: 'Clear status',
-    body: 'Every gig has a lifecycle you can see — from proposals through completion and reviews.',
+    body: 'Every Gobo has a lifecycle you can see — from proposals through completion and reviews.',
   },
 ];
 
@@ -71,20 +71,20 @@ export default async function Home() {
     <div className="bg-background flex flex-1 flex-col">
       <section className="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-2 lg:px-8">
         <div>
-          <p className="text-primary text-xs font-semibold tracking-[0.18em] uppercase">Hire local · see nearby</p>
+          <p className="text-primary text-xs font-semibold tracking-[0.18em] uppercase">Muli bwanji · Find a Gobo</p>
           <h1 className="mt-3 max-w-xl text-3xl font-semibold tracking-tight sm:text-5xl">
-            A gig marketplace with people on the map
+            Work for Malawi, one Gobo at a time
           </h1>
           <p className="text-muted-foreground mt-4 max-w-xl text-base sm:text-lg">
-            Post work, browse verified providers, and hire on-platform — then open the map to see who is offering
-            or requesting gigs in your city, as avatars, not live GPS.
+            Magobo is ma Gobo — jobs with faces. Your avatar is your CV on the map. Compare a beginner teacher
+            with a PhD, chat on-platform, and let ratings speak.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link href="/map" className={buttonVariants({ size: 'lg' })}>
-              Open the map
+            <Link href="/gigs" className={buttonVariants({ size: 'lg' })}>
+              Find a Gobo
             </Link>
-            <Link href="/gigs" className={buttonVariants({ size: 'lg', variant: 'outline' })}>
-              Browse gigs
+            <Link href="/onboarding" className={buttonVariants({ size: 'lg', variant: 'outline' })}>
+              Build your avatar CV
             </Link>
           </div>
         </div>
@@ -129,13 +129,13 @@ export default async function Home() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-primary text-xs font-semibold tracking-[0.18em] uppercase">Recommended for you</p>
-            <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">Providers people keep hiring</h2>
+            <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">Open Gobos near you</h2>
             <p className="text-muted-foreground mt-2 max-w-xl text-sm sm:text-base">
-              Open gigs from verified posters — ranked by what is live on Magobo right now.
+              Live work from Malawi. Sponsored Gobos from Luso and Ukatswiri plans sit first — then the rest.
             </p>
           </div>
           <Link href="/gigs" className={buttonVariants({ variant: 'outline', size: 'sm' })}>
-            View all
+            Find a Gobo
           </Link>
         </div>
 
@@ -147,9 +147,9 @@ export default async function Home() {
           </div>
         ) : (
           <p className="text-muted-foreground mt-8 rounded-2xl border border-dashed px-6 py-12 text-center text-sm">
-            No open gigs yet. Be the first to{' '}
+            No open Gobos yet. Be the first to{' '}
             <Link href="/gigs/new" className="text-primary font-medium underline-offset-4 hover:underline">
-              post a gig
+              post a Gobo
             </Link>
             .
           </p>
@@ -160,7 +160,7 @@ export default async function Home() {
         <div className="mx-auto w-full max-w-6xl px-4 text-center sm:px-6 lg:px-8">
           <p className="text-primary text-xs font-semibold tracking-[0.18em] uppercase">How Magobo works</p>
           <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
-            From posted to paid, without leaving the platform
+            From Gobo posted to Gobo done
           </h2>
           <p className="text-muted-foreground mx-auto mt-3 max-w-2xl text-sm sm:text-base">
             Post, hire, message and complete work in one place — no off-platform chasing.
@@ -195,8 +195,8 @@ export default async function Home() {
               Built so both sides can rely on the deal
             </h2>
             <p className="text-muted-foreground mt-4 text-sm sm:text-base">
-              Magobo is designed around verification, on-platform communication and a clear gig lifecycle — so
-              clients and providers always know where they stand.
+              Magobo is built for how work actually happens here: papers and practice, neighbours on a map, and a
+              Gobo you can finish without leaving the app.
             </p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -218,26 +218,26 @@ export default async function Home() {
         <div className="bg-primary text-primary-foreground rounded-3xl px-6 py-14 text-center sm:px-12">
           <p className="bg-primary-foreground/15 mx-auto inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium">
             <Sparkles className="size-3.5" aria-hidden="true" />
-            Free to post — you only pay when you hire
+            Posting a Gobo is free — plans only buy visibility
           </p>
           <h2 className="mx-auto mt-5 max-w-xl text-2xl font-semibold tracking-tight sm:text-4xl">
-            Post your first gig and get proposals today.
+            Put your first Gobo up today.
           </h2>
           <p className="text-primary-foreground/80 mx-auto mt-4 max-w-lg text-sm sm:text-base">
-            Verified providers are ready to quote on your work. Keep hiring, messaging and reviews on Magobo.
+            Neighbours on the map, ratings you can compare, chat that stays on Magobo.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
               href="/gigs/new"
               className={cn(buttonVariants({ size: 'lg', variant: 'secondary' }), 'bg-background text-primary hover:bg-background/90')}
             >
-              Post a gig
+              Post a Gobo
             </Link>
             <Link
-              href="/gigs"
+              href="/people"
               className="inline-flex h-11 items-center justify-center rounded-lg border border-white/40 px-5 text-sm font-medium"
             >
-              Browse providers
+              Compare people
             </Link>
           </div>
         </div>

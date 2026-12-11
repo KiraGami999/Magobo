@@ -44,6 +44,7 @@ export interface PublicGig {
   updatedAt: string;
   owner: GigOwnerSummary;
   attachments: GigAttachmentSummary[];
+  sponsored: boolean;
 }
 
 /** Owner view includes draft gigs with full edit context. */

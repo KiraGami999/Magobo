@@ -54,7 +54,7 @@ export default function ProjectsPage() {
           <p className="text-muted-foreground text-sm">Active and completed work you own or were awarded.</p>
         </div>
         <Link href="/gigs" className={buttonVariants({ variant: 'ghost', size: 'sm' })}>
-          Browse gigs
+          Find a Gobo
         </Link>
       </div>
 

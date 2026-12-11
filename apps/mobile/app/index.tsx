@@ -10,10 +10,9 @@ export default function HomeScreen() {
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
-      <Text style={styles.title}>Hire local. Get work done.</Text>
+      <Text style={styles.title}>Find a Gobo.</Text>
       <Text style={styles.subtitle}>
-        Magobo connects individuals, freelancers, and businesses to post gigs, submit proposals,
-        negotiate, communicate, and get paid — safely and entirely on-platform.
+        Magobo is work for Malawi. A Gobo is a job, your avatar is your CV, and chat stays on the app.
       </Text>
 
       {!loading && (
@@ -22,7 +21,7 @@ export default function HomeScreen() {
             <>
               <Text style={styles.greeting}>Hi, {user.fullName.split(' ')[0]}</Text>
               <Link href="/gigs" asChild>
-                <PrimaryButton label="Browse gigs" variant="outline" />
+                <PrimaryButton label="Find a Gobo" variant="outline" />
               </Link>
               <Link href="/map" asChild>
                 <PrimaryButton label="Nearby map" variant="outline" />
@@ -33,7 +32,7 @@ export default function HomeScreen() {
                 </Link>
               )}
               <Link href="/messages" asChild>
-                <PrimaryButton label="Messages" variant="outline" />
+                <PrimaryButton label="Gobo Chat" variant="outline" />
               </Link>
               <Link href="/projects" asChild>
                 <PrimaryButton label="Projects" variant="outline" />

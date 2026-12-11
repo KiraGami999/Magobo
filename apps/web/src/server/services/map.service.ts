@@ -40,10 +40,15 @@ export async function listMapPins(query: MapPinsQuery): Promise<MapDiscovery> {
                 averageRating: true,
                 reviewCount: true,
                 skills: true,
+                headline: true,
+                expertiseLevel: true,
+                avatarStyle: true,
+                avatarConfig: true,
                 categories: { include: { category: true }, take: 1 },
               },
             },
             kycCase: { select: { status: true } },
+            subscription: { select: { plan: true, status: true } },
           },
           take: MAX_PINS,
           orderBy: { updatedAt: 'desc' },
@@ -63,7 +68,13 @@ export async function listMapPins(query: MapPinsQuery): Promise<MapDiscovery> {
             title: true,
             locationCity: true,
             category: { select: { name: true } },
-            owner: { select: { kycCase: { select: { status: true } } } },
+            featuredUntil: true,
+            owner: {
+              select: {
+                kycCase: { select: { status: true } },
+                subscription: { select: { plan: true, status: true } },
+              },
+            },
           },
           take: MAX_PINS,
           orderBy: { publishedAt: 'desc' },
@@ -93,6 +104,11 @@ export async function listMapPins(query: MapPinsQuery): Promise<MapDiscovery> {
         averageRating: person.userProfile?.averageRating ?? 0,
         reviewCount: person.userProfile?.reviewCount ?? 0,
         skillHint,
+        avatarStyle: person.userProfile?.avatarStyle ?? 'NYANJA',
+        avatarConfig: person.userProfile?.avatarConfig,
+        expertiseLevel: person.userProfile?.expertiseLevel ?? 'LEARNING',
+        headline: person.userProfile?.headline ?? null,
+        sponsored: person.subscription?.status === 'ACTIVE' && person.subscription.plan !== 'FREE',
       }),
     ];
   });
@@ -112,12 +128,17 @@ export async function listMapPins(query: MapPinsQuery): Promise<MapDiscovery> {
         lat: jittered.lat,
         lng: jittered.lng,
         kycVerified: gig.owner.kycCase?.status === 'VERIFIED',
+        sponsored:
+          (gig.featuredUntil !== null && gig.featuredUntil > new Date()) ||
+          (gig.owner.subscription?.status === 'ACTIVE' && gig.owner.subscription.plan !== 'FREE'),
       }),
     ];
   });
 
+  const pins = [...personPins, ...gigPins].sort((a, b) => Number(b.sponsored) - Number(a.sponsored));
+
   return {
     view,
-    pins: [...personPins, ...gigPins].slice(0, MAX_PINS),
+    pins: pins.slice(0, MAX_PINS),
   };
 }

@@ -39,7 +39,14 @@ export function GigCard({ gig }: { gig: PublicGig }) {
         </div>
       </div>
 
-      <h3 className="mt-4 text-base leading-snug font-semibold">{gig.title}</h3>
+      <div className="mt-4 flex flex-wrap items-center gap-2">
+        <h3 className="text-base leading-snug font-semibold">{gig.title}</h3>
+        {gig.sponsored ? (
+          <span className="bg-accent text-primary rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase">
+            Ad
+          </span>
+        ) : null}
+      </div>
       <p className="text-muted-foreground mt-2 line-clamp-2 flex-1 text-sm">{gig.description}</p>
 
       <div className="text-muted-foreground mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">

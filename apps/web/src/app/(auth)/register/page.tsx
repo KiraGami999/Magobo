@@ -43,8 +43,8 @@ export default function RegisterPage() {
       return;
     }
 
-    toast.success('Account created. Check your email to verify your account.');
-    router.push('/');
+    toast.success('Account created. Build your avatar CV next.');
+    router.push('/onboarding');
     router.refresh();
   }
 
@@ -53,7 +53,7 @@ export default function RegisterPage() {
       <CardHeader>
         <CardTitle>Create your account</CardTitle>
         <CardDescription>
-          Hire local talent or start offering your services on Magobo.
+          Find a Gobo or put your avatar CV on the map.
         </CardDescription>
       </CardHeader>
       <CardContent>

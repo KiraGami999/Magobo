@@ -52,7 +52,7 @@ export default function MyProposalsPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-semibold tracking-tight">My proposals</h1>
         <Link href="/gigs" className={buttonVariants({ variant: 'ghost', size: 'sm' })}>
-          Browse gigs
+          Find a Gobo
         </Link>
       </div>
 

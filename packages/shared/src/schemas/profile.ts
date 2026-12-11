@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { uuidSchema } from './common';
+import { avatarCharacterSchema } from './avatar';
 
 export const availabilitySchema = z.enum(['AVAILABLE', 'LIMITED', 'UNAVAILABLE']);
 
@@ -19,6 +20,11 @@ export const updateUserProfileSchema = z.object({
   availability: availabilitySchema.optional(),
   skills: z.array(z.string().trim().min(1).max(80)).max(30).optional(),
   categoryIds: z.array(uuidSchema).max(20).optional(),
+  headline: z.string().trim().max(120).optional(),
+  expertiseLevel: z.enum(['LEARNING', 'LUSO', 'CREDENTIALED', 'UKATSWIRI']).optional(),
+  educationNote: z.string().trim().max(160).optional(),
+  avatarStyle: z.enum(['CHIMANGA', 'NYANJA', 'MOTO', 'NTHAKA', 'MKAKA']).optional(),
+  avatarConfig: avatarCharacterSchema.optional(),
 });
 
 export type UpdateUserProfileInput = z.infer<typeof updateUserProfileSchema>;

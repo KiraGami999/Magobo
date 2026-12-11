@@ -53,7 +53,7 @@ export default function MyGigsPage() {
           <p className="text-muted-foreground text-sm">Manage gigs you have posted.</p>
         </div>
         <Link href="/gigs/new" className={buttonVariants({ size: 'sm' })}>
-          Post a gig
+          Post a Gobo
         </Link>
       </div>
 

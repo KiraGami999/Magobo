@@ -25,6 +25,18 @@ export interface MapPin {
   availability: string | null;
   averageRating: number | null;
   reviewCount: number | null;
+  avatarStyle: string | null;
+  avatarConfig: {
+    skin: string;
+    hair: string;
+    hairColor: string;
+    face: string;
+    outfit: string;
+    accessory: string;
+  } | null;
+  expertiseLevel: string | null;
+  headline: string | null;
+  sponsored: boolean;
 }
 
 export interface MapDiscovery {

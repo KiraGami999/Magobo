@@ -537,6 +537,20 @@ Typecheck, lint, and Vitest pass. Manual verification recommended at 320 / 375 /
 
 ---
 
+# Gobo identity (Malawi-first)
+
+Jobs are **Gobos** in the product. The Prisma model stays `Gig` (no destructive rename). Magobo ≈ ma Gobo.
+
+- **Find a Gobo** — `/gigs`
+- **Avatar = CV** — `/onboarding` (`headline`, `expertiseLevel`, `avatarStyle`, map opt-in)
+- **Compare people** — `/people` ranked by plan (ads), then rating/reviews
+- **Gobo Chatbox** — floating helper + `/messages`
+- **Plans** — `/pricing` Moyo / Luso / Ukatswiri / Bizinesi. **Billing is mocked**; no charges until payments resume.
+
+Expertise: Learning (wophunzira), Luso (practice), Papers (ziphaso), Ukatswiri (specialist).
+
+---
+
 # Map discovery — Fiverr marketplace + Snap-style local map
 
 Magobo is a local gig marketplace first (post, discover, propose, hire, message, complete). The map is a **discovery surface on top of that**, not a live social GPS feed.

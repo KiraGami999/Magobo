@@ -92,7 +92,7 @@ export default function NotificationsPage() {
           description="When something happens on your gigs or proposals, you'll see it here."
           action={
             <Link href="/gigs" className={buttonVariants({ size: 'sm' })}>
-              Browse gigs
+              Find a Gobo
             </Link>
           }
         />

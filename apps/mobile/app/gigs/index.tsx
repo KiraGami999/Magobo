@@ -29,7 +29,7 @@ export default function MobileGigsScreen() {
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
-      <Text style={styles.title}>Browse gigs</Text>
+      <Text style={styles.title}>Find a Gobo</Text>
       {loading && <Text style={styles.subtitle}>Loading…</Text>}
       {!loading && gigs.length === 0 && <Text style={styles.subtitle}>No gigs found yet.</Text>}
       {gigs.map((gig) => (
@@ -40,7 +40,7 @@ export default function MobileGigsScreen() {
         </Link>
       ))}
       <Link href="/gigs/new" asChild>
-        <PrimaryButton label="Post a gig" />
+        <PrimaryButton label="Post a Gobo" />
       </Link>
     </ScrollView>
   );

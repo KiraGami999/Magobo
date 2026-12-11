@@ -61,14 +61,19 @@ function GigsBrowsePage() {
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-8 sm:px-6 lg:px-8">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-3xl font-semibold tracking-tight">Browse gigs</h1>
+          <h1 className="text-3xl font-semibold tracking-tight">Find a Gobo</h1>
           <p className="text-muted-foreground mt-2 text-sm sm:text-base">
-            Find local work from verified posters across Malawi — or see people nearby on the map.
+            A Gobo is a job. Filter by city, compare who can do it, or open the map of avatars.
           </p>
         </div>
-        <Link href="/map" className={buttonVariants({ variant: 'outline', size: 'sm' })}>
-          Open map
-        </Link>
+        <div className="flex flex-wrap gap-2">
+          <Link href="/people" className={buttonVariants({ variant: 'outline', size: 'sm' })}>
+            Compare people
+          </Link>
+          <Link href="/map" className={buttonVariants({ variant: 'outline', size: 'sm' })}>
+            Gobo Map
+          </Link>
+        </div>
       </div>
 
       <form
@@ -134,7 +139,7 @@ function GigsBrowsePage() {
 
           {user ? (
             <Link href="/gigs/new" className={buttonVariants()}>
-              Post a gig
+              Post a Gobo
             </Link>
           ) : null}
         </aside>
@@ -143,7 +148,7 @@ function GigsBrowsePage() {
           {loading && <LoadingState />}
           {error && <ErrorState description={error} onRetry={load} />}
           {!loading && !error && gigs?.items.length === 0 && (
-            <EmptyState title="No gigs found" description="Try a different search or category." />
+            <EmptyState title="No Gobos found" description="Try a different search or category." />
           )}
           {!loading && !error && gigs && gigs.items.length > 0 && (
             <div className="grid gap-4 md:grid-cols-2">

@@ -5,7 +5,12 @@ import type {
   UserProfileCategory,
   BusinessProfileCategory,
 } from '@magobo/db';
-import type { PublicBusinessProfile, PublicCategory, PublicUserProfile } from '@magobo/shared';
+import {
+  parseAvatarConfig,
+  type PublicBusinessProfile,
+  type PublicCategory,
+  type PublicUserProfile,
+} from '@magobo/shared';
 
 type UserProfileWithCategories = UserProfile & {
   categories: (UserProfileCategory & { category: ServiceCategory })[];
@@ -48,6 +53,12 @@ export function toPublicUserProfile(
       lng: null,
     },
     mapVisible: profile.mapVisible,
+    headline: profile.headline,
+    expertiseLevel: profile.expertiseLevel,
+    educationNote: profile.educationNote,
+    avatarStyle: profile.avatarStyle,
+    avatarConfig: parseAvatarConfig(profile.avatarConfig),
+    onboardingCompleted: Boolean(profile.onboardingCompletedAt),
     yearsOfExperience: profile.yearsOfExperience,
     availability: profile.availability,
     skills: profile.skills,

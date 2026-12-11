@@ -12,17 +12,17 @@ import { apiPost } from '@/lib/api-client';
 import { cn } from '@/lib/utils';
 
 const PUBLIC_LINKS = [
-  { href: '/gigs', label: 'Browse gigs' },
+  { href: '/gigs', label: 'Find a Gobo' },
+  { href: '/people', label: 'People' },
   { href: '/map', label: 'Map' },
-  { href: '/#categories', label: 'Categories' },
-  { href: '/#how-it-works', label: 'How it works' },
+  { href: '/pricing', label: 'Plans' },
 ] as const;
 
 type AppLink = { href: string; label: string };
 
 function buildAppLinks(user: NonNullable<ReturnType<typeof useCurrentUser>['user']>): AppLink[] {
   const links: AppLink[] = [
-    { href: '/messages', label: 'Messages' },
+    { href: '/messages', label: 'Gobo Chat' },
     { href: '/projects', label: 'Projects' },
   ];
   if (user.roles.includes('SERVICE_PROVIDER')) {
@@ -73,11 +73,7 @@ export function SiteHeader() {
             <Link
               key={link.href}
               href={link.href}
-              className={navLinkClass(
-                pathname === link.href ||
-                  (link.href === '/gigs' && pathname.startsWith('/gigs')) ||
-                  (link.href === '/map' && pathname.startsWith('/map')),
-              )}
+              className={navLinkClass(pathname === link.href || pathname.startsWith(`${link.href}/`))}
             >
               {link.label}
             </Link>
@@ -112,7 +108,7 @@ export function SiteHeader() {
             )}
 
             <Link href={user ? '/gigs/new' : '/register'} className={cn(buttonVariants({ size: 'sm' }), 'hidden sm:inline-flex')}>
-              Post a gig
+              Post a Gobo
             </Link>
 
             <Button
@@ -162,7 +158,7 @@ export function SiteHeader() {
             className={cn(buttonVariants(), 'mt-2 w-full')}
             onClick={() => setMobileOpen(false)}
           >
-            Post a gig
+            Post a Gobo
           </Link>
           {user ? (
             <Button variant="ghost" className="w-full justify-start" onClick={handleLogout}>

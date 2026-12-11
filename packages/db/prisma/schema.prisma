@@ -15,6 +15,8 @@
 // Phase 10 (Admin): AuditLog, Report.
 // Phase 11 (Notifications): Notification.
 // Map discovery: UserProfile.mapVisible (opt-in city-level presence).
+// Gobo identity: jobs are called Gobos in the product; Gig remains the table name.
+// Avatar CV, expertise levels, subscription plans (billing mocked until payments resume).
 // A single User can hold multiple roles (INDIVIDUAL / BUSINESS /
 // SERVICE_PROVIDER / ADMIN) — Magobo never splits client and provider
 // identities into separate systems.
@@ -77,6 +79,35 @@ enum AvailabilityStatus {
   AVAILABLE
   LIMITED
   UNAVAILABLE
+}
+
+/// How someone presents skill — practice and papers both count in Malawi.
+enum ExpertiseLevel {
+  LEARNING
+  LUSO
+  CREDENTIALED
+  UKATSWIRI
+}
+
+/// Avatar palette — the on-map CV, not a live Snapchat face.
+enum AvatarStyle {
+  CHIMANGA
+  NYANJA
+  MOTO
+  NTHAKA
+  MKAKA
+}
+
+enum SubscriptionPlan {
+  FREE
+  LUSO
+  UKATSWIRI
+  BIZINESI
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  CANCELED
 }
 
 /// Gig lifecycle states — all transitions go through gig.service.ts.
@@ -220,6 +251,7 @@ model User {
   reportsFiled         Report[]    @relation("ReportReporter")
   reportsResolved      Report[]    @relation("ReportResolver")
   notifications        Notification[]
+  subscription         Subscription?
 
   @@index([status])
   @@index([deletedAt])
@@ -311,6 +343,15 @@ model UserProfile {
   /// Opt-in city-level presence on the public Magobo map. Exact GPS is never shown.
   mapVisible Boolean @default(false)
 
+  /// Short CV line shown on the avatar ("MSCE tutor · Chichiri").
+  headline String?
+  expertiseLevel ExpertiseLevel @default(LEARNING)
+  educationNote  String?
+  avatarStyle    AvatarStyle    @default(NYANJA)
+  /// Snapchat-style Bitmoji parts: skin, hair, face, outfit, accessory.
+  avatarConfig   Json?
+  onboardingCompletedAt DateTime?
+
   yearsOfExperience Int?
   availability      AvailabilityStatus @default(AVAILABLE)
   skills            String[]           @default([])
@@ -327,6 +368,26 @@ model UserProfile {
   updatedAt DateTime @updatedAt
 
   @@index([mapVisible, locationCity])
+  @@index([expertiseLevel])
+}
+
+/// Plan entitlements for ranking and ads. Billing is mocked until payments resume.
+model Subscription {
+  id     String @id @default(uuid())
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  plan   SubscriptionPlan   @default(FREE)
+  status SubscriptionStatus @default(ACTIVE)
+
+  currentPeriodEnd DateTime?
+  /// True until a real PayChangu (or other) charge is wired.
+  billingMocked    Boolean   @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([plan, status])
 }
 
 model UserProfileCategory {
@@ -442,6 +503,9 @@ model Gig {
   locationLat     Float?
   locationLng     Float?
 
+  /// Paid/sponsored placement until this instant. Null means not featured.
+  featuredUntil DateTime?
+
   deadlineAt  DateTime?
   publishedAt DateTime?
 
@@ -470,6 +534,7 @@ model Gig {
   @@index([deletedAt])
   @@index([publishedAt])
   @@index([locationCity])
+  @@index([featuredUntil])
 }
 
 /// Gig brief attachments — storage references only.

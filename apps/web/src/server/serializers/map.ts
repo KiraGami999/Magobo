@@ -1,4 +1,4 @@
-import type { MapPin } from '@magobo/shared';
+import { parseAvatarConfig, type MapPin } from '@magobo/shared';
 import { buildPhotoUrl } from './profile';
 
 export function initialsFromName(fullName: string): string {
@@ -20,12 +20,17 @@ export function toPersonMapPin(input: {
   averageRating: number;
   reviewCount: number;
   skillHint: string | null;
+  avatarStyle: string;
+  avatarConfig?: unknown;
+  expertiseLevel: string;
+  headline: string | null;
+  sponsored: boolean;
 }): MapPin {
   return {
     id: `person:${input.userId}`,
     kind: 'PERSON',
     title: input.fullName,
-    subtitle: input.skillHint,
+    subtitle: input.headline ?? input.skillHint,
     href: `/users/${input.userId}`,
     city: input.city,
     lat: input.lat,
@@ -36,6 +41,11 @@ export function toPersonMapPin(input: {
     availability: input.availability,
     averageRating: input.averageRating,
     reviewCount: input.reviewCount,
+    avatarStyle: input.avatarStyle,
+    avatarConfig: parseAvatarConfig(input.avatarConfig),
+    expertiseLevel: input.expertiseLevel,
+    headline: input.headline,
+    sponsored: input.sponsored,
   };
 }
 
@@ -47,6 +57,7 @@ export function toGigMapPin(input: {
   lat: number;
   lng: number;
   kycVerified: boolean;
+  sponsored?: boolean;
 }): MapPin {
   return {
     id: `gig:${input.gigId}`,
@@ -63,5 +74,10 @@ export function toGigMapPin(input: {
     availability: null,
     averageRating: null,
     reviewCount: null,
+    avatarStyle: null,
+    avatarConfig: null,
+    expertiseLevel: null,
+    headline: null,
+    sponsored: input.sponsored ?? false,
   };
 }

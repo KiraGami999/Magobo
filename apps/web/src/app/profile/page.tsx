@@ -119,7 +119,16 @@ export default function ProfilePage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">Your profile</h1>
-          <p className="text-muted-foreground text-sm">Manage how others see you on Magobo.</p>
+          <p className="text-muted-foreground text-sm">
+            Your avatar is your CV. Plan: {profile.subscription.plan}.{' '}
+            <Link href="/onboarding" className="text-primary underline-offset-4 hover:underline">
+              Edit avatar
+            </Link>
+            {' · '}
+            <Link href="/pricing" className="text-primary underline-offset-4 hover:underline">
+              Plans
+            </Link>
+          </p>
         </div>
         <VerificationBadge state={kycVerified ? "verified" : profile.kycStatus === "PENDING" || profile.kycStatus === "UNDER_REVIEW" ? "pending" : "unverified"} showLabel />
       </div>

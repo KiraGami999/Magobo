@@ -40,7 +40,7 @@ cp apps/mobile/.env.example apps/mobile/.env
 
 npm run db:generate
 npm run db:migrate
-npm run db:seed    # service categories for profiles/gigs
+npm run db:seed    # categories + admin + Lilongwe demo Gobos (see docs/DEMO.md)
 ```
 
 ### Development

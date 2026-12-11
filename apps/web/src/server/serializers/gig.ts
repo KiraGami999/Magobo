@@ -1,10 +1,13 @@
-import type { Gig, GigAttachment, ServiceCategory, User } from '@magobo/db';
+import type { Gig, GigAttachment, ServiceCategory, Subscription, User } from '@magobo/db';
 import type { PublicGig, GigOwnerSummary } from '@magobo/shared';
 import { toPublicCategory } from './profile';
 
 type GigWithRelations = Gig & {
   category: ServiceCategory;
-  owner: User & { kycCase?: { status: string } | null };
+  owner: User & {
+    kycCase?: { status: string } | null;
+    subscription?: Subscription | null;
+  };
   attachments: GigAttachment[];
 };
 
@@ -41,6 +44,10 @@ export function toPublicGig(gig: GigWithRelations, options?: { includeOwnerEmail
     createdAt: gig.createdAt.toISOString(),
     updatedAt: gig.updatedAt.toISOString(),
     owner: toGigOwnerSummary(gig.owner),
+    sponsored:
+      (gig.featuredUntil !== null && gig.featuredUntil > new Date()) ||
+      (gig.owner.subscription?.status === 'ACTIVE' &&
+        gig.owner.subscription.plan !== 'FREE'),
     attachments: gig.attachments.map((attachment) => ({
       id: attachment.id,
       originalFileName: attachment.originalFileName,

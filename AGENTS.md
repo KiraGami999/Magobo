@@ -4,9 +4,9 @@ This file is the persistent operating standard for any AI agent (or human) worki
 
 ## What Magobo Is
 
-Magobo is a production-grade, multi-directional local gig marketplace connecting individuals, freelancers, skilled workers, students, professionals, and local businesses. It supports C2C, B2C, B2B, individual↔provider, and business↔provider relationships. Users post gigs, discover gigs, submit proposals, negotiate, communicate, complete work, request revisions, and get paid — **entirely on-platform**.
+Magobo is a Malawian Gobo marketplace: local jobs (Gobos), people on a map whose **avatar is their CV**, Gobo Chat, ratings you can compare, and subscription + ads tiers (Moyo / Luso / Ukatswiri / Bizinesi). It still supports C2C, B2C, B2B. The database table remains `Gig`; the product word is **Gobo**. Users find a Gobo, post a Gobo, compare luso vs ukatswiri, and keep talk on-platform.
 
-Core objective: make finding, hiring, managing, communicating with, and paying local service providers **safe, transparent, and on-platform**.
+Core objective: make finding, hiring, managing, communicating with, and paying local service providers **safe, transparent, on-platform, and culturally at home in Malawi**.
 
 ## Tech Stack
 

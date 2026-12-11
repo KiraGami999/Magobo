@@ -5,6 +5,7 @@ import Link from 'next/link';
 import type { MapDiscovery, MapPin } from '@magobo/shared';
 import { MapPin as MapPinIcon } from 'lucide-react';
 import { buttonVariants } from '@/components/ui/button';
+import { GoboCharacter } from '@/components/magobo/gobo-character';
 import { LoadingState } from '@/components/magobo/loading-state';
 import { ErrorState } from '@/components/magobo/error-state';
 import { VerificationBadge } from '@/components/magobo/verification-badge';
@@ -92,7 +93,7 @@ export function MagoboMap({
                 : 'bg-background/90 hover:bg-background',
             )}
           >
-            {value === 'all' ? 'Everyone & gigs' : value === 'people' ? 'People' : 'Open gigs'}
+            {value === 'all' ? 'Avatars & Gobos' : value === 'people' ? 'Avatars' : 'Gobos'}
           </button>
         ))}
         {!compact
@@ -183,6 +184,8 @@ export function MagoboMap({
               {pin.photoUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={pin.photoUrl} alt="" />
+              ) : pin.kind === 'PERSON' ? (
+                <GoboCharacter config={pin.avatarConfig} className="size-10" title={pin.title} />
               ) : (
                 <span>{pin.initials}</span>
               )}
@@ -202,7 +205,7 @@ export function MagoboMap({
               Appear on the map
             </Link>
             <Link href="/gigs/new" className={buttonVariants({ size: 'sm', variant: 'outline' })}>
-              Post a gig
+              Post a Gobo
             </Link>
           </div>
         </div>
@@ -220,6 +223,8 @@ export function MagoboMap({
               {selected.photoUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={selected.photoUrl} alt="" className="size-full object-cover" />
+              ) : selected.kind === 'PERSON' ? (
+                <GoboCharacter config={selected.avatarConfig} className="size-12" title={selected.title} />
               ) : (
                 selected.initials
               )}
@@ -244,7 +249,7 @@ export function MagoboMap({
           </div>
           <div className="mt-3 flex flex-wrap gap-2">
             <Link href={selected.href} className={buttonVariants({ size: 'sm' })}>
-              {selected.kind === 'PERSON' ? 'View profile' : 'View gig'}
+              {selected.kind === 'PERSON' ? 'View CV' : 'View Gobo'}
             </Link>
             <button
               type="button"

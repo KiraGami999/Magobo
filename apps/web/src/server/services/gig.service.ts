@@ -9,7 +9,7 @@ import { toPublicGig } from '@/server/serializers/gig';
 const gigInclude = {
   category: true,
   attachments: true,
-  owner: { include: { kycCase: { select: { status: true } } } },
+  owner: { include: { kycCase: { select: { status: true } }, subscription: true } },
   awardedProposal: { select: { providerUserId: true } },
 } as const;
 

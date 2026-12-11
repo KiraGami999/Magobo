@@ -3,11 +3,13 @@ import { BrandLogo } from '@/components/magobo/brand-logo';
 
 const FOOTER_COLUMNS = [
   {
-    title: 'Marketplace',
+    title: 'Magobo',
     links: [
-      { href: '/gigs', label: 'Browse gigs' },
-      { href: '/map', label: 'Local map' },
-      { href: '/gigs/new', label: 'Post a gig' },
+      { href: '/gigs', label: 'Find a Gobo' },
+      { href: '/people', label: 'Compare people' },
+      { href: '/map', label: 'Gobo Map' },
+      { href: '/gigs/new', label: 'Post a Gobo' },
+      { href: '/pricing', label: 'Plans' },
     ],
   },
   {
@@ -35,8 +37,8 @@ export function SiteFooter() {
         <div className="max-w-xs">
           <BrandLogo />
           <p className="text-muted-foreground mt-4 text-sm leading-relaxed">
-            The trusted marketplace for local work. Verified people, protected payments and every
-            conversation kept on-platform.
+            Magobo — ma Gobo. Work for Malawi: your avatar is your CV, chat stays here, and
+            neighbours can compare luso with ukatswiri.
           </p>
         </div>
         {FOOTER_COLUMNS.map((column) => (

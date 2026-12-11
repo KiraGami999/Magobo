@@ -3,6 +3,7 @@
 import { usePathname } from 'next/navigation';
 import { SiteHeader } from '@/components/magobo/site-header';
 import { SiteFooter } from '@/components/magobo/site-footer';
+import { GoboChatbox } from '@/components/magobo/gobo-chatbox';
 
 const AUTH_PREFIXES = ['/login', '/register', '/forgot-password', '/reset-password'];
 
@@ -20,6 +21,7 @@ export function MainChrome({ children }: { children: React.ReactNode }) {
       {showChrome ? <SiteHeader /> : null}
       <main className="flex flex-1 flex-col">{children}</main>
       {showChrome ? <SiteFooter /> : null}
+      {showChrome ? <GoboChatbox /> : null}
     </div>
   );
 }

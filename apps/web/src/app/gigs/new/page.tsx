@@ -66,7 +66,7 @@ export default function NewGigPage() {
   return (
     <div className="mx-auto w-full max-w-2xl px-4 py-8 sm:px-6">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold tracking-tight">Post a gig</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">Post a Gobo</h1>
         <Link href="/gigs" className={buttonVariants({ variant: 'ghost', size: 'sm' })}>
           Cancel
         </Link>
@@ -74,7 +74,7 @@ export default function NewGigPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Gig details</CardTitle>
+          <CardTitle className="text-base">Gobo details</CardTitle>
         </CardHeader>
         <CardContent>
           <form className="space-y-4" onSubmit={handleSubmit}>

@@ -16,11 +16,11 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Magobo — Hire local. Get work done.',
+    default: 'Magobo — Find a Gobo.',
     template: '%s | Magobo',
   },
   description:
-    'Magobo is a local gig marketplace with a live map of people nearby. Post gigs, hire verified providers, and keep the work on-platform.',
+    'Magobo is Malawi\'s Gobo marketplace. Find a Gobo, hire by ratings and skill level, and keep chat on-platform.',
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
