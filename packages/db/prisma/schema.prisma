@@ -22,8 +22,11 @@
 // identities into separate systems.
 
 generator client {
-  provider = "prisma-client-js"
-  output   = "../generated/client"
+  provider      = "prisma-client-js"
+  output        = "../generated/client"
+  // Vercel serverless runs Amazon Linux (rhel-openssl-3.0.x). Without this,
+  // local Windows generate only ships the Windows engine and /api/* 500s.
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
 }
 
 datasource db {
