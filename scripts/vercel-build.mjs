@@ -9,6 +9,10 @@ function run(command, args, label) {
   if (result.status !== 0) process.exit(result.status ?? 1);
 }
 
+// Always regenerate so the Vercel (rhel-openssl-3.0.x) query engine is present,
+// even when npm install-scripts are restricted.
+run('npm', ['run', 'db:generate'], 'Generating Prisma client');
+
 if (process.env.SKIP_DB_MIGRATE === '1') {
   console.warn('[vercel-build] SKIP_DB_MIGRATE=1 — skipping prisma migrate deploy.');
 } else {
