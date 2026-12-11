@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
   transpilePackages: ['@magobo/db', '@magobo/shared'],
   // Prisma ships native query-engine binaries — keep them external so Vercel
   // bundles them correctly for serverless functions.
-  serverExternalPackages: ['@prisma/client', '@magobo/db'],
+  serverExternalPackages: ['@prisma/client'],
   // Ensure the monorepo-generated engine lands in each serverless function.
   outputFileTracingIncludes: {
     '/api/**/*': ['../../packages/db/generated/client/**/*'],
