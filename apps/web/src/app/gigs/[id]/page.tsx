@@ -78,7 +78,7 @@ export default function GigDetailPage() {
       toast.error(response.error.message);
       return;
     }
-    toast.success('Gig published.');
+    toast.success('Gobo published.');
     await load();
   }
 
@@ -91,7 +91,7 @@ export default function GigDetailPage() {
       toast.error(response.error.message);
       return;
     }
-    toast.success('Gig cancelled.');
+    toast.success('Gobo cancelled.');
     router.push('/my/gigs');
   }
 
@@ -102,106 +102,124 @@ export default function GigDetailPage() {
   const location = [gig.location.city, gig.location.country].filter(Boolean).join(', ') || 'Flexible';
 
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-8 sm:px-6">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="space-y-2">
-          <div className="flex flex-wrap items-center gap-2">
-            <StatusBadge tone="info" label={gig.status.replaceAll('_', ' ')} />
-            <span className="text-muted-foreground text-sm">{gig.category.name}</span>
-          </div>
-          <h1 className="text-2xl font-semibold tracking-tight">{gig.title}</h1>
-        </div>
-        <Link href="/gigs" className={buttonVariants({ variant: 'ghost', size: 'sm' })}>
-          Back
-        </Link>
-      </div>
-
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">Overview</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <p className="text-sm leading-relaxed whitespace-pre-wrap">{gig.description}</p>
-          <div className="grid gap-3 sm:grid-cols-2">
-            <div>
-              <p className="text-muted-foreground text-xs">Budget</p>
-              <p className="font-medium">{formatGigBudget(gig.budget.minMinor, gig.budget.maxMinor, gig.budget.currency)}</p>
-            </div>
-            <div>
-              <p className="text-muted-foreground text-xs">Location</p>
-              <p className="font-medium">{location}</p>
-            </div>
-            {gig.deadlineAt && (
-              <div>
-                <p className="text-muted-foreground text-xs">Deadline</p>
-                <p className="font-medium">{new Date(gig.deadlineAt).toLocaleDateString()}</p>
+    <div className="bg-[#f7f7f5] flex flex-1 flex-col">
+      <div className="mx-auto grid w-full max-w-6xl gap-6 px-4 py-8 sm:px-6 lg:grid-cols-[1fr_320px] lg:px-8">
+        <div className="flex flex-col gap-6">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div className="space-y-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <StatusBadge tone="info" label={gig.status.replaceAll('_', ' ')} />
+                <span className="text-muted-foreground text-sm">{gig.category.name}</span>
               </div>
-            )}
+              <h1 className="text-3xl font-semibold tracking-tight">{gig.title}</h1>
+              <div className="flex items-center gap-2">
+                <span className="text-sm font-medium">{gig.owner.fullName}</span>
+                {gig.owner.kycVerified && <VerificationBadge state="verified" showLabel />}
+              </div>
+            </div>
+            <Link href="/gigs" className={buttonVariants({ variant: 'ghost', size: 'sm' })}>
+              Back
+            </Link>
           </div>
-          <div className="flex items-center gap-2 border-t pt-4">
-            <span className="text-sm font-medium">{gig.owner.fullName}</span>
-            {gig.owner.kycVerified && <VerificationBadge state="verified" showLabel />}
-          </div>
-        </CardContent>
-      </Card>
 
-      {gig.attachments.length > 0 && (
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-base">Attachments</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-2">
-            {gig.attachments.map((attachment) => (
-              <a
-                key={attachment.id}
-                href={attachment.downloadUrl}
-                className="text-primary block text-sm underline-offset-4 hover:underline"
-                target="_blank"
-                rel="noreferrer"
-              >
-                {attachment.originalFileName}
-              </a>
-            ))}
-          </CardContent>
-        </Card>
-      )}
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-base">About this Gobo</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm leading-relaxed whitespace-pre-wrap">{gig.description}</p>
+            </CardContent>
+          </Card>
 
-      {isOwner && openForProposals && (
-        <GigProposalsPanel
-          proposals={proposals}
-          acting={acting}
-          setActing={setActing}
-          onAction={load}
-        />
-      )}
-
-      {isProvider && !isOwner && openForProposals && (
-        <ProposalSubmitPanel
-          gigId={gig.id}
-          currency={gig.budget.currency}
-          existingProposal={myProposal}
-        />
-      )}
-
-      {isOwner && (
-        <div className="flex flex-wrap gap-2">
-          {gig.status === 'DRAFT' && (
-            <>
-              <Link href={`/gigs/${gig.id}/edit`} className={buttonVariants({ variant: 'outline' })}>
-                Edit draft
-              </Link>
-              <Button onClick={publish} disabled={acting}>
-                Publish
-              </Button>
-            </>
+          {gig.attachments.length > 0 && (
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-base">Attachments</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-2">
+                {gig.attachments.map((attachment) => (
+                  <a
+                    key={attachment.id}
+                    href={attachment.downloadUrl}
+                    className="text-primary block text-sm underline-offset-4 hover:underline"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {attachment.originalFileName}
+                  </a>
+                ))}
+              </CardContent>
+            </Card>
           )}
-          {(gig.status === 'DRAFT' || gig.status === 'RECEIVING_PROPOSALS' || gig.status === 'NEGOTIATING') && (
-            <Button variant="destructive" onClick={cancel} disabled={acting}>
-              Cancel gig
-            </Button>
+
+          {isOwner && openForProposals && (
+            <GigProposalsPanel
+              proposals={proposals}
+              acting={acting}
+              setActing={setActing}
+              onAction={load}
+            />
           )}
         </div>
-      )}
+
+        <aside className="flex h-fit flex-col gap-4 lg:sticky lg:top-28">
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-base">Gobo details</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div>
+                <p className="text-muted-foreground text-xs">Budget</p>
+                <p className="text-lg font-semibold">
+                  {formatGigBudget(gig.budget.minMinor, gig.budget.maxMinor, gig.budget.currency)}
+                </p>
+              </div>
+              <div>
+                <p className="text-muted-foreground text-xs">Location</p>
+                <p className="font-medium">{location}</p>
+              </div>
+              {gig.deadlineAt && (
+                <div>
+                  <p className="text-muted-foreground text-xs">Deadline</p>
+                  <p className="font-medium">{new Date(gig.deadlineAt).toLocaleDateString()}</p>
+                </div>
+              )}
+              {isOwner ? (
+                <div className="flex flex-col gap-2 border-t pt-4">
+                  {gig.status === 'DRAFT' && (
+                    <>
+                      <Link href={`/gigs/${gig.id}/edit`} className={buttonVariants({ variant: 'outline' })}>
+                        Edit draft
+                      </Link>
+                      <Button onClick={publish} disabled={acting}>
+                        Publish
+                      </Button>
+                    </>
+                  )}
+                  {(gig.status === 'DRAFT' || gig.status === 'RECEIVING_PROPOSALS' || gig.status === 'NEGOTIATING') && (
+                    <Button variant="destructive" onClick={cancel} disabled={acting}>
+                      Cancel Gobo
+                    </Button>
+                  )}
+                </div>
+              ) : null}
+              {!user && openForProposals ? (
+                <Link href="/login" className={buttonVariants({ className: 'w-full' })}>
+                  Sign in to send a proposal
+                </Link>
+              ) : null}
+            </CardContent>
+          </Card>
+
+          {isProvider && !isOwner && openForProposals && (
+            <ProposalSubmitPanel
+              gigId={gig.id}
+              currency={gig.budget.currency}
+              existingProposal={myProposal}
+            />
+          )}
+        </aside>
+      </div>
     </div>
   );
 }

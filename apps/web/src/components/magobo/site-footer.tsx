@@ -1,31 +1,32 @@
 import Link from 'next/link';
 import { BrandLogo } from '@/components/magobo/brand-logo';
+import { MARKETING_CATEGORIES } from '@/lib/marketing-categories';
 
 const FOOTER_COLUMNS = [
+  {
+    title: 'Categories',
+    links: MARKETING_CATEGORIES.map((category) => ({
+      href: `/gigs?q=${encodeURIComponent(category.name)}`,
+      label: category.name,
+    })),
+  },
   {
     title: 'Magobo',
     links: [
       { href: '/gigs', label: 'Find a Gobo' },
-      { href: '/people', label: 'Compare people' },
+      { href: '/people', label: 'Find talent' },
       { href: '/map', label: 'Gobo Map' },
       { href: '/gigs/new', label: 'Post a Gobo' },
       { href: '/pricing', label: 'Plans' },
     ],
   },
   {
-    title: 'Trust',
+    title: 'Support',
     links: [
       { href: '/profile/kyc', label: 'KYC verification' },
-      { href: '/#trust', label: 'Secure payments' },
-      { href: '/#trust', label: 'Community rules' },
-    ],
-  },
-  {
-    title: 'Company',
-    links: [
-      { href: '/#how-it-works', label: 'How it works' },
-      { href: '/#trust', label: 'Trust & safety' },
-      { href: '/login', label: 'Contact' },
+      { href: '/onboarding', label: 'Become a Gobo' },
+      { href: '/login', label: 'Sign in' },
+      { href: '/register', label: 'Join' },
     ],
   },
 ] as const;
@@ -37,8 +38,8 @@ export function SiteFooter() {
         <div className="max-w-xs">
           <BrandLogo />
           <p className="text-muted-foreground mt-4 text-sm leading-relaxed">
-            Magobo — ma Gobo. Work for Malawi: your avatar is your CV, chat stays here, and
-            neighbours can compare luso with ukatswiri.
+            Magobo — ma Gobo. Work for Malawi: your avatar is your CV, chat stays here, and neighbours can compare luso
+            with ukatswiri.
           </p>
         </div>
         {FOOTER_COLUMNS.map((column) => (

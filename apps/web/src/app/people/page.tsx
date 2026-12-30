@@ -1,7 +1,8 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { Suspense, useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import {
   EXPERTISE_COPY,
   EXPERTISE_LEVELS,
@@ -82,10 +83,11 @@ function PersonCompareCard({ person }: { person: PersonCard }) {
   );
 }
 
-export default function PeoplePage() {
+function PeopleBrowsePage() {
+  const searchParams = useSearchParams();
   const [people, setPeople] = useState<PaginatedResult<PersonCard> | null>(null);
-  const [q, setQ] = useState('');
-  const [city, setCity] = useState('');
+  const [q, setQ] = useState(searchParams.get('q') ?? '');
+  const [city, setCity] = useState(searchParams.get('city') ?? '');
   const [expertise, setExpertise] = useState<ExpertiseLevel | ''>('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -113,76 +115,88 @@ export default function PeoplePage() {
   }, [load]);
 
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-4 py-8 sm:px-6 lg:px-8">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="text-primary text-xs font-semibold tracking-[0.18em] uppercase">Compare</p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight">Who can do this Gobo?</h1>
-          <p className="text-muted-foreground mt-2 max-w-2xl text-sm sm:text-base">
-            Same skill, same city — then ratings, reviews, and whether they are luso or ukatswiri. Paid plans
-            appear first as ads; the score is still the work they finished.
-          </p>
-        </div>
-        <Link href="/gigs" className={buttonVariants({ variant: 'outline' })}>
-          Find a Gobo
-        </Link>
-      </div>
+    <div className="bg-[#f7f7f5] flex flex-1 flex-col">
+      <div className="border-b bg-white">
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 py-6 sm:px-6 lg:px-8">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <h1 className="text-3xl font-semibold tracking-tight">Find talent</h1>
+              <p className="text-muted-foreground mt-2 max-w-2xl text-sm">
+                Compare people by skill, city, ratings, and whether they are luso or ukatswiri.
+              </p>
+            </div>
+            <Link href="/gigs" className={buttonVariants({ variant: 'outline' })}>
+              Find a Gobo
+            </Link>
+          </div>
 
-      <form
-        className="grid gap-3 sm:grid-cols-[1fr_8rem_auto]"
-        onSubmit={(event) => {
-          event.preventDefault();
-          void load();
-        }}
-      >
-        <Input value={q} onChange={(event) => setQ(event.target.value)} placeholder="Skill or name…" />
-        <Input value={city} onChange={(event) => setCity(event.target.value)} placeholder="City" />
-        <button type="submit" className={buttonVariants()}>
-          Compare
-        </button>
-      </form>
-
-      <div className="flex flex-wrap gap-2">
-        <button
-          type="button"
-          onClick={() => setExpertise('')}
-          className={cn(
-            'min-h-11 rounded-full border px-3 text-sm',
-            !expertise ? 'bg-primary text-primary-foreground border-primary' : 'hover:bg-muted',
-          )}
-        >
-          All levels
-        </button>
-        {EXPERTISE_LEVELS.map((level) => (
-          <button
-            key={level}
-            type="button"
-            onClick={() => setExpertise(level)}
-            className={cn(
-              'min-h-11 rounded-full border px-3 text-sm',
-              expertise === level ? 'bg-primary text-primary-foreground border-primary' : 'hover:bg-muted',
-            )}
+          <form
+            className="grid gap-3 sm:grid-cols-[1fr_8rem_auto]"
+            onSubmit={(event) => {
+              event.preventDefault();
+              void load();
+            }}
           >
-            {EXPERTISE_COPY[level].label}
-          </button>
-        ))}
+            <Input value={q} onChange={(event) => setQ(event.target.value)} placeholder="Skill or name…" />
+            <Input value={city} onChange={(event) => setCity(event.target.value)} placeholder="City" />
+            <button type="submit" className={buttonVariants()}>
+              Search
+            </button>
+          </form>
+
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => setExpertise('')}
+              className={cn(
+                'min-h-11 rounded-full border px-3 text-sm',
+                !expertise ? 'bg-foreground text-background border-foreground' : 'bg-white hover:bg-muted',
+              )}
+            >
+              All levels
+            </button>
+            {EXPERTISE_LEVELS.map((level) => (
+              <button
+                key={level}
+                type="button"
+                onClick={() => setExpertise(level)}
+                className={cn(
+                  'min-h-11 rounded-full border px-3 text-sm',
+                  expertise === level ? 'bg-foreground text-background border-foreground' : 'bg-white hover:bg-muted',
+                )}
+              >
+                {EXPERTISE_COPY[level].label}
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
 
-      {loading ? <LoadingState /> : null}
-      {error ? <ErrorState description={error} onRetry={load} /> : null}
-      {!loading && people && people.items.length === 0 ? (
-        <EmptyState
-          title="No people yet"
-          description="Finish Gobo onboarding so your avatar CV can be compared here."
-        />
-      ) : null}
-      {people && people.items.length > 0 ? (
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {people.items.map((person) => (
-            <PersonCompareCard key={person.userId} person={person} />
-          ))}
-        </div>
-      ) : null}
+      <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+        {loading ? <LoadingState /> : null}
+        {error ? <ErrorState description={error} onRetry={load} /> : null}
+        {!loading && people && people.items.length === 0 ? (
+          <EmptyState
+            title="No people yet"
+            description="Finish Gobo onboarding so your avatar CV can be compared here."
+          />
+        ) : null}
+        {people && people.items.length > 0 ? (
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {people.items.map((person) => (
+              <PersonCompareCard key={person.userId} person={person} />
+            ))}
+          </div>
+        ) : null}
+      </div>
     </div>
+  );
+}
+
+export default function PeoplePage() {
+  return (
+    <Suspense fallback={<LoadingState page maxWidth="6xl" />}>
+      <PeopleBrowsePage />
+    </Suspense>
   );
 }

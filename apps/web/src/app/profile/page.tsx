@@ -4,8 +4,9 @@ import { useCallback, useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import type { OwnProfile, PublicCategory } from "@magobo/shared";
-import { updateUserProfileSchema } from "@magobo/shared";
+import type { AvatarCharacterConfig, OwnProfile, PublicCategory } from "@magobo/shared";
+import { DEFAULT_AVATAR_CONFIG, parseAvatarConfig, updateUserProfileSchema } from "@magobo/shared";
+import { AvatarCustomizer } from "@/components/magobo/avatar-customizer";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -27,6 +28,7 @@ export default function ProfilePage() {
   const [city, setCity] = useState("");
   const [skills, setSkills] = useState("");
   const [mapVisible, setMapVisible] = useState(false);
+  const [avatarConfig, setAvatarConfig] = useState<AvatarCharacterConfig>(DEFAULT_AVATAR_CONFIG);
   const [saving, setSaving] = useState(false);
 
   const load = useCallback(async () => {
@@ -48,6 +50,7 @@ export default function ProfilePage() {
     setCity(profileRes.data.profile.userProfile?.location.city ?? "");
     setSkills(profileRes.data.profile.userProfile?.skills.join(", ") ?? "");
     setMapVisible(profileRes.data.profile.userProfile?.mapVisible ?? false);
+    setAvatarConfig(parseAvatarConfig(profileRes.data.profile.userProfile?.avatarConfig));
     if (categoriesRes.success) setCategories(categoriesRes.data.categories);
     setLoading(false);
   }, []);
@@ -83,6 +86,7 @@ export default function ProfilePage() {
         .split(",")
         .map((s) => s.trim())
         .filter(Boolean),
+      avatarConfig,
     });
 
     if (!parsed.success) {
@@ -141,6 +145,18 @@ export default function ProfilePage() {
           </CardHeader>
           <CardContent>
             <Button onClick={enableProvider}>Enable service provider</Button>
+          </CardContent>
+        </Card>
+      )}
+
+      {profile.userProfile && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-base">Your Gobo character</CardTitle>
+            <CardDescription>Keep mixing the look so you stand out on the map and people pages.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <AvatarCustomizer value={avatarConfig} onChange={setAvatarConfig} />
           </CardContent>
         </Card>
       )}

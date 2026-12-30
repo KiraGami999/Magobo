@@ -1,144 +1,167 @@
 import Link from 'next/link';
-import {
-  ClipboardList,
-  Lock,
-  MessageCircle,
-  ShieldCheck,
-  Sparkles,
-} from 'lucide-react';
-import { buttonVariants } from '@/components/ui/button';
-import { GigCard } from '@/components/magobo/gig-card';
 import { MagoboMap } from '@/components/magobo/magobo-map';
+import { GoboAvatar, initialsFromName } from '@/components/magobo/gobo-avatar';
+import { HomeHeroSearch } from '@/components/magobo/home-hero-search';
+import { GigCard } from '@/components/magobo/gig-card';
 import { MARKETING_CATEGORIES } from '@/lib/marketing-categories';
 import { discoverGigs } from '@/server/services/gig.service';
-import { cn } from '@/lib/utils';
+import { discoverPeople } from '@/server/services/people.service';
 
-const STEPS = [
+const PACKS = [
   {
-    n: '01',
-    title: 'Post a Gobo',
-    body: 'A Gobo is a job — city, budget in MWK, what you need done.',
+    title: 'Get local help',
+    href: '/people',
+    chips: ['Home Services', 'Transport & Delivery', 'Plumbing'],
   },
   {
-    n: '02',
-    title: 'Compare people',
-    body: 'See luso next to ukatswiri. Ratings and reviews sit on the avatar CV.',
+    title: 'Learn and teach',
+    href: '/people?q=Tutoring',
+    chips: ['Education', 'Tutoring'],
   },
   {
-    n: '03',
-    title: 'Gobo Chat',
-    body: 'Talk on Magobo. The Chatbox keeps hiring off WhatsApp.',
+    title: 'Grow your work',
+    href: '/people?q=Web',
+    chips: ['Technology', 'Professional Services', 'Creative & Design'],
   },
-  {
-    n: '04',
-    title: 'Finish the Gobo',
-    body: 'Milestones, ratings, then the next Gobo. Subscriptions boost who is seen.',
-  },
-];
+] as const;
 
-const TRUST_ITEMS = [
-  {
-    icon: ShieldCheck,
-    title: 'Verified people',
-    body: 'KYC-backed identities so you know who you are hiring or working with.',
-  },
-  {
-    icon: Lock,
-    title: 'Secure payments',
-    body: 'Payment options stay visible on the project — Magobo never asks you to go off-platform.',
-  },
-  {
-    icon: MessageCircle,
-    title: 'Gobo Chat',
-    body: 'Negotiation, files and revisions stay in the Chatbox so both sides have a record.',
-  },
-  {
-    icon: ClipboardList,
-    title: 'Clear status',
-    body: 'Every Gobo has a lifecycle you can see — from proposals through completion and reviews.',
-  },
-];
+const TRUST = ['Lilongwe', 'Blantyre', 'Mzuzu', 'Zomba', 'KYC verified', 'On-platform chat'] as const;
 
 export default async function Home() {
   let recommended: Awaited<ReturnType<typeof discoverGigs>> | null = null;
+  let people: Awaited<ReturnType<typeof discoverPeople>> | null = null;
   try {
     recommended = await discoverGigs({ page: 1, pageSize: 6 });
   } catch {
     recommended = null;
   }
+  try {
+    people = await discoverPeople({ page: 1, pageSize: 8 });
+  } catch {
+    people = null;
+  }
 
   return (
     <div className="bg-background flex flex-1 flex-col">
-      <section className="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-2 lg:px-8">
-        <div>
-          <p className="text-primary text-xs font-semibold tracking-[0.18em] uppercase">Muli bwanji · Find a Gobo</p>
-          <h1 className="mt-3 max-w-xl text-3xl font-semibold tracking-tight sm:text-5xl">
-            Work for Malawi, one Gobo at a time
+      <section className="relative overflow-hidden bg-[#07140f] text-white">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_18%_18%,rgba(46,125,90,0.38),transparent_42%),radial-gradient(circle_at_82%_8%,rgba(196,163,90,0.2),transparent_36%),linear-gradient(180deg,rgba(7,20,15,0.15),#07140f)]" />
+        <div className="relative mx-auto flex w-full max-w-6xl flex-col items-center px-4 pt-14 pb-10 text-center sm:px-6 sm:pt-20 sm:pb-12 lg:px-8">
+          <h1 className="max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl">
+            Hire people ready to get the Gobo done
           </h1>
-          <p className="text-muted-foreground mt-4 max-w-xl text-base sm:text-lg">
-            Magobo is ma Gobo — jobs with faces. Your avatar is your CV on the map. Compare a beginner teacher
-            with a PhD, chat on-platform, and let ratings speak.
+          <p className="mt-4 max-w-2xl text-sm text-white/75 sm:text-base">
+            Search local work in Malawi. Compare avatar CVs, ratings, and luso next to ukatswiri — then keep the chat on
+            Magobo.
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link href="/gigs" className={buttonVariants({ size: 'lg' })}>
-              Find a Gobo
-            </Link>
-            <Link href="/onboarding" className={buttonVariants({ size: 'lg', variant: 'outline' })}>
-              Build your avatar CV
-            </Link>
+          <div className="mt-8 w-full">
+            <HomeHeroSearch />
+          </div>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs tracking-wide text-white/55 uppercase">
+            <span>Across Malawi</span>
+            {TRUST.map((item) => (
+              <span key={item}>{item}</span>
+            ))}
           </div>
         </div>
-        <MagoboMap compact />
       </section>
 
-      <section id="categories" className="mx-auto w-full max-w-6xl scroll-mt-24 px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-        <p className="text-primary text-xs font-semibold tracking-[0.18em] uppercase">Explore</p>
-        <h2 className="mt-3 max-w-2xl text-3xl font-semibold tracking-tight sm:text-5xl">
-          Every kind of work, in one marketplace
-        </h2>
-        <p className="text-muted-foreground mt-4 max-w-xl text-base sm:text-lg">
-          Nine categories covering hundreds of services — each provider verified, rated and reviewable.
-        </p>
+      <section className="bg-[#07140f] pb-12 text-white">
+        <div className="mx-auto grid w-full max-w-6xl gap-4 px-4 sm:px-6 lg:grid-cols-[1.45fr_1fr_1fr] lg:px-8">
+          {PACKS.map((pack, index) => (
+            <div
+              key={pack.title}
+              className="rounded-3xl border border-white/10 bg-white/5 p-5 text-left backdrop-blur-sm"
+            >
+              <h2 className="text-xl font-semibold">{pack.title}</h2>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {pack.chips.map((chip) => (
+                  <Link
+                    key={chip}
+                    href={`/gigs?q=${encodeURIComponent(chip)}`}
+                    className="rounded-full border border-white/20 px-3 py-1.5 text-xs text-white/90 hover:bg-white/10"
+                  >
+                    {chip}
+                  </Link>
+                ))}
+              </div>
+              {index === 0 && people && people.items.length > 0 ? (
+                <div className="mt-5 grid grid-cols-3 gap-2">
+                  {people.items.slice(0, 3).map((person) => (
+                    <Link key={person.userId} href={`/users/${person.userId}`} className="min-w-0">
+                      <div className="overflow-hidden rounded-2xl bg-black/30">
+                        <div className="flex aspect-[3/4] items-end justify-center bg-[#123226] p-2">
+                          <GoboAvatar
+                            initials={initialsFromName(person.fullName)}
+                            photoUrl={person.photoUrl}
+                            avatarStyle={person.avatarStyle}
+                            avatarConfig={person.avatarConfig}
+                            expertiseLevel={person.expertiseLevel}
+                            size="lg"
+                            sponsored={person.sponsored}
+                          />
+                        </div>
+                        <div className="p-2">
+                          <p className="truncate text-xs font-medium">{person.fullName}</p>
+                          <p className="text-[11px] text-white/60">★ {person.averageRating.toFixed(1)}</p>
+                        </div>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              ) : (
+                <Link href={pack.href} className="mt-6 inline-flex text-sm font-medium text-white hover:underline">
+                  Show talent →
+                </Link>
+              )}
+              {index === 0 ? (
+                <Link href="/people" className="mt-4 inline-flex text-sm text-white/80 hover:underline">
+                  Show more talent →
+                </Link>
+              ) : null}
+            </div>
+          ))}
+        </div>
+      </section>
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {MARKETING_CATEGORIES.map((category) => {
-            const Icon = category.icon;
-            return (
-              <Link
-                key={category.slug}
-                href={`/gigs?q=${encodeURIComponent(category.name)}`}
-                className="bg-muted/50 hover:border-primary/30 group flex flex-col gap-4 rounded-2xl border border-transparent p-5 transition-colors"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <span className="bg-accent text-primary flex size-10 items-center justify-center rounded-full">
+      <section className="border-b">
+        <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Popular categories</h2>
+          <p className="text-muted-foreground mt-2 text-sm">Start from a skill, then compare people and open Gobos.</p>
+          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {MARKETING_CATEGORIES.map((category) => {
+              const Icon = category.icon;
+              return (
+                <Link
+                  key={category.slug}
+                  href={`/gigs?q=${encodeURIComponent(category.name)}`}
+                  className="hover:border-foreground/20 flex min-h-24 items-start gap-3 rounded-2xl border bg-white p-4 transition-shadow hover:shadow-sm"
+                >
+                  <span className="bg-muted flex size-11 shrink-0 items-center justify-center rounded-xl">
                     <Icon className="size-5" aria-hidden="true" />
                   </span>
-                  <span className="text-muted-foreground text-xs">{category.servicesLabel}</span>
-                </div>
-                <div>
-                  <h3 className="font-semibold">{category.name}</h3>
-                  <p className="text-muted-foreground mt-1 text-sm">{category.description}</p>
-                </div>
-              </Link>
-            );
-          })}
+                  <span>
+                    <span className="block font-semibold">{category.name}</span>
+                    <span className="text-muted-foreground mt-1 block text-sm">{category.description}</span>
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
         </div>
       </section>
 
       <section className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-primary text-xs font-semibold tracking-[0.18em] uppercase">Recommended for you</p>
-            <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">Open Gobos near you</h2>
-            <p className="text-muted-foreground mt-2 max-w-xl text-sm sm:text-base">
-              Live work from Malawi. Sponsored Gobos from Luso and Ukatswiri plans sit first — then the rest.
+            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Open Gobos</h2>
+            <p className="text-muted-foreground mt-2 max-w-xl text-sm">
+              Live jobs from Malawi. Sponsored Gobos sit first, then the rest.
             </p>
           </div>
-          <Link href="/gigs" className={buttonVariants({ variant: 'outline', size: 'sm' })}>
-            Find a Gobo
+          <Link href="/gigs" className="text-sm font-semibold underline-offset-4 hover:underline">
+            Explore all →
           </Link>
         </div>
-
         {recommended && recommended.items.length > 0 ? (
           <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {recommended.items.map((gig) => (
@@ -147,100 +170,56 @@ export default async function Home() {
           </div>
         ) : (
           <p className="text-muted-foreground mt-8 rounded-2xl border border-dashed px-6 py-12 text-center text-sm">
-            No open Gobos yet. Be the first to{' '}
+            No open Gobos yet.{' '}
             <Link href="/gigs/new" className="text-primary font-medium underline-offset-4 hover:underline">
-              post a Gobo
+              Post a Gobo
             </Link>
-            .
           </p>
         )}
       </section>
 
-      <section id="how-it-works" className="bg-muted/50 scroll-mt-24 py-16">
-        <div className="mx-auto w-full max-w-6xl px-4 text-center sm:px-6 lg:px-8">
-          <p className="text-primary text-xs font-semibold tracking-[0.18em] uppercase">How Magobo works</p>
-          <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
-            From Gobo posted to Gobo done
-          </h2>
-          <p className="text-muted-foreground mx-auto mt-3 max-w-2xl text-sm sm:text-base">
-            Post, hire, message and complete work in one place — no off-platform chasing.
-          </p>
-          <div className="mt-10 grid gap-4 text-left sm:grid-cols-2 lg:grid-cols-4">
-            {STEPS.map((step, index) => (
-              <div key={step.n} className="bg-background rounded-2xl p-5 shadow-sm ring-1 ring-black/5">
-                <span
-                  className={cn(
-                    'mb-4 inline-flex size-8 items-center justify-center rounded-full text-xs font-semibold',
-                    index === STEPS.length - 1
-                      ? 'bg-primary text-primary-foreground'
-                      : 'bg-muted text-muted-foreground',
-                  )}
-                >
-                  {step.n}
-                </span>
-                <h3 className="font-semibold">{step.title}</h3>
-                <p className="text-muted-foreground mt-2 text-sm">{step.body}</p>
-                {index === STEPS.length - 1 ? <div className="bg-primary mt-5 h-1 w-full rounded-full" /> : null}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="trust" className="mx-auto w-full max-w-6xl scroll-mt-24 px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
-          <div>
-            <p className="text-primary text-xs font-semibold tracking-[0.18em] uppercase">Trust & protection</p>
-            <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
-              Built so both sides can rely on the deal
-            </h2>
-            <p className="text-muted-foreground mt-4 text-sm sm:text-base">
-              Magobo is built for how work actually happens here: papers and practice, neighbours on a map, and a
-              Gobo you can finish without leaving the app.
+      <section className="bg-muted/40 py-14">
+        <div className="mx-auto grid w-full max-w-6xl gap-6 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+          <div className="rounded-3xl bg-[#07140f] p-8 text-white">
+            <p className="text-xs font-semibold tracking-[0.18em] uppercase text-white/60">Need work done</p>
+            <h2 className="mt-3 text-2xl font-semibold">Post a Gobo in minutes</h2>
+            <p className="mt-3 text-sm text-white/75">
+              Say what you need, the city, and the budget in MWK. People send proposals on Magobo.
             </p>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {TRUST_ITEMS.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div key={item.title} className="rounded-2xl border p-5">
-                  <Icon className="text-primary size-5" aria-hidden="true" />
-                  <h3 className="mt-3 font-semibold">{item.title}</h3>
-                  <p className="text-muted-foreground mt-2 text-sm">{item.body}</p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto w-full max-w-6xl px-4 pb-16 sm:px-6 lg:px-8">
-        <div className="bg-primary text-primary-foreground rounded-3xl px-6 py-14 text-center sm:px-12">
-          <p className="bg-primary-foreground/15 mx-auto inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium">
-            <Sparkles className="size-3.5" aria-hidden="true" />
-            Posting a Gobo is free — plans only buy visibility
-          </p>
-          <h2 className="mx-auto mt-5 max-w-xl text-2xl font-semibold tracking-tight sm:text-4xl">
-            Put your first Gobo up today.
-          </h2>
-          <p className="text-primary-foreground/80 mx-auto mt-4 max-w-lg text-sm sm:text-base">
-            Neighbours on the map, ratings you can compare, chat that stays on Magobo.
-          </p>
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
               href="/gigs/new"
-              className={cn(buttonVariants({ size: 'lg', variant: 'secondary' }), 'bg-background text-primary hover:bg-background/90')}
+              className="mt-6 inline-flex min-h-11 items-center rounded-md bg-white px-5 text-sm font-semibold text-[#07140f]"
             >
               Post a Gobo
             </Link>
+          </div>
+          <div className="rounded-3xl border bg-background p-8">
+            <p className="text-primary text-xs font-semibold tracking-[0.18em] uppercase">Offer your skill</p>
+            <h2 className="mt-3 text-2xl font-semibold">Your avatar is your CV</h2>
+            <p className="text-muted-foreground mt-3 text-sm">
+              Build a character, put it on the map, and get found for Gobos in your city.
+            </p>
             <Link
-              href="/people"
-              className="inline-flex h-11 items-center justify-center rounded-lg border border-white/40 px-5 text-sm font-medium"
+              href="/onboarding"
+              className="bg-foreground text-background mt-6 inline-flex min-h-11 items-center rounded-md px-5 text-sm font-semibold"
             >
-              Compare people
+              Become a Gobo
             </Link>
           </div>
         </div>
+      </section>
+
+      <section className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2 className="text-2xl font-semibold tracking-tight">People on the map</h2>
+            <p className="text-muted-foreground mt-2 text-sm">City-level avatars — never live GPS.</p>
+          </div>
+          <Link href="/map" className="text-sm font-semibold underline-offset-4 hover:underline">
+            Open Gobo Map →
+          </Link>
+        </div>
+        <MagoboMap compact />
       </section>
     </div>
   );

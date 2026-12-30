@@ -1,3 +1,4 @@
+import type { AvatarCharacterConfig } from '../constants/avatar';
 import type { SubscriptionPlanId } from '../constants/gobo';
 
 export interface PublicSubscription {
@@ -14,14 +15,7 @@ export interface PersonCard {
   city: string | null;
   photoUrl: string | null;
   avatarStyle: string;
-  avatarConfig: {
-    skin: string;
-    hair: string;
-    hairColor: string;
-    face: string;
-    outfit: string;
-    accessory: string;
-  };
+  avatarConfig: AvatarCharacterConfig;
   expertiseLevel: string;
   educationNote: string | null;
   skills: string[];

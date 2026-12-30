@@ -14,6 +14,9 @@ const nextConfig: NextConfig = {
     '/api/**/*': ['../../packages/db/generated/client/**/*'],
     '/*': ['../../packages/db/generated/client/**/*'],
   },
+  // Next 16 defaults to Turbopack; empty config keeps `next dev` working
+  // when a webpack plugin is also present for production Prisma engines.
+  turbopack: {},
   webpack: (config, { isServer }) => {
     if (isServer) {
       config.plugins = [...config.plugins, new PrismaPlugin()];

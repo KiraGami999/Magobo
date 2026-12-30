@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
   choosePlanSchema,
+  DEFAULT_AVATAR_CONFIG,
   goboOnboardingSchema,
+  parseAvatarConfig,
   PLAN_RANK,
   SUBSCRIPTION_PLANS_COPY,
 } from '@magobo/shared';
@@ -28,6 +30,23 @@ describe('goboOnboardingSchema', () => {
       avatarStyle: 'MKAKA',
     });
     expect(result.success).toBe(false);
+  });
+});
+
+describe('parseAvatarConfig', () => {
+  it('fills new character fields on older six-field configs', () => {
+    const parsed = parseAvatarConfig({
+      skin: 'DEEP',
+      hair: 'AFRO',
+      hairColor: 'BLACK',
+      face: 'SMILE',
+      outfit: 'JERSEY',
+      accessory: 'CAP',
+    });
+    expect(parsed.hair).toBe('AFRO');
+    expect(parsed.eyes).toBe(DEFAULT_AVATAR_CONFIG.eyes);
+    expect(parsed.faceShape).toBe(DEFAULT_AVATAR_CONFIG.faceShape);
+    expect(parsed.outfitColor).toBe(DEFAULT_AVATAR_CONFIG.outfitColor);
   });
 });
 

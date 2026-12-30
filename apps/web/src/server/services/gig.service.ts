@@ -135,21 +135,40 @@ export async function discoverGigs(
   const skip = (page - 1) * pageSize;
 
   const where = {
-    deletedAt: null,
-    status: DISCOVERABLE_STATUS,
-    ...(input.categoryId ? { categoryId: input.categoryId } : {}),
-    ...(input.city ? { locationCity: { equals: input.city, mode: 'insensitive' as const } } : {}),
-    ...(input.country ? { locationCountry: { equals: input.country, mode: 'insensitive' as const } } : {}),
-    ...(input.budgetMinMinor !== undefined ? { budgetMaxMinor: { gte: input.budgetMinMinor } } : {}),
-    ...(input.budgetMaxMinor !== undefined ? { budgetMinMinor: { lte: input.budgetMaxMinor } } : {}),
-    ...(input.q
-      ? {
-          OR: [
-            { title: { contains: input.q, mode: 'insensitive' as const } },
-            { description: { contains: input.q, mode: 'insensitive' as const } },
-          ],
-        }
-      : {}),
+    AND: [
+      { deletedAt: null, status: DISCOVERABLE_STATUS },
+      ...(input.categoryId
+        ? [
+            {
+              OR: [
+                { categoryId: input.categoryId },
+                { category: { parentId: input.categoryId } },
+              ],
+            },
+          ]
+        : []),
+      ...(input.city ? [{ locationCity: { equals: input.city, mode: 'insensitive' as const } }] : []),
+      ...(input.country
+        ? [{ locationCountry: { equals: input.country, mode: 'insensitive' as const } }]
+        : []),
+      ...(input.budgetMinMinor !== undefined ? [{ budgetMaxMinor: { gte: input.budgetMinMinor } }] : []),
+      ...(input.budgetMaxMinor !== undefined ? [{ budgetMinMinor: { lte: input.budgetMaxMinor } }] : []),
+      ...(input.q
+        ? [
+            {
+              OR: [
+                { title: { contains: input.q, mode: 'insensitive' as const } },
+                { description: { contains: input.q, mode: 'insensitive' as const } },
+                { locationCity: { contains: input.q, mode: 'insensitive' as const } },
+                { category: { name: { contains: input.q, mode: 'insensitive' as const } } },
+                { category: { parent: { name: { contains: input.q, mode: 'insensitive' as const } } } },
+                { category: { slug: { contains: input.q, mode: 'insensitive' as const } } },
+                { category: { parent: { slug: { contains: input.q, mode: 'insensitive' as const } } } },
+              ],
+            },
+          ]
+        : []),
+    ],
   };
 
   const [totalItems, gigs] = await Promise.all([

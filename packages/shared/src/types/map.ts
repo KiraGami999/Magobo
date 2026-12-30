@@ -1,3 +1,5 @@
+import type { AvatarCharacterConfig } from '../constants/avatar';
+
 export type MapPinKind = 'PERSON' | 'GIG';
 
 export interface MapViewConfig {
@@ -26,14 +28,7 @@ export interface MapPin {
   averageRating: number | null;
   reviewCount: number | null;
   avatarStyle: string | null;
-  avatarConfig: {
-    skin: string;
-    hair: string;
-    hairColor: string;
-    face: string;
-    outfit: string;
-    accessory: string;
-  } | null;
+  avatarConfig: AvatarCharacterConfig | null;
   expertiseLevel: string | null;
   headline: string | null;
   sponsored: boolean;

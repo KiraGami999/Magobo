@@ -7,7 +7,6 @@ import { toast } from 'sonner';
 import { registerSchema, type PublicUser } from '@magobo/shared';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { FormField } from '@/components/magobo/form-field';
 import { apiPost } from '@/lib/api-client';
 
@@ -49,62 +48,56 @@ export default function RegisterPage() {
   }
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Create your account</CardTitle>
-        <CardDescription>
-          Find a Gobo or put your avatar CV on the map.
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <form className="space-y-4" onSubmit={handleSubmit} noValidate>
-          <FormField id="fullName" label="Full name" error={errors.fullName}>
-            <Input
-              id="fullName"
-              autoComplete="name"
-              value={fullName}
-              onChange={(event) => setFullName(event.target.value)}
-              aria-invalid={Boolean(errors.fullName)}
-            />
-          </FormField>
+    <div>
+      <h1 className="text-2xl font-semibold tracking-tight">Create a new account</h1>
+      <p className="text-muted-foreground mt-2 text-sm">
+        Already have an account?{' '}
+        <Link href="/login" className="text-foreground font-medium underline-offset-4 hover:underline">
+          Sign in
+        </Link>
+      </p>
 
-          <FormField id="email" label="Email address" error={errors.email}>
-            <Input
-              id="email"
-              type="email"
-              autoComplete="email"
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              aria-invalid={Boolean(errors.email)}
-            />
-          </FormField>
+      <form className="mt-8 space-y-4" onSubmit={handleSubmit} noValidate>
+        <FormField id="fullName" label="Full name" error={errors.fullName}>
+          <Input
+            id="fullName"
+            autoComplete="name"
+            value={fullName}
+            onChange={(event) => setFullName(event.target.value)}
+            aria-invalid={Boolean(errors.fullName)}
+          />
+        </FormField>
 
-          <FormField id="password" label="Password" error={errors.password}>
-            <Input
-              id="password"
-              type="password"
-              autoComplete="new-password"
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-              aria-invalid={Boolean(errors.password)}
-            />
-          </FormField>
+        <FormField id="email" label="Email address" error={errors.email}>
+          <Input
+            id="email"
+            type="email"
+            autoComplete="email"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            aria-invalid={Boolean(errors.email)}
+          />
+        </FormField>
 
-          <Button type="submit" className="w-full" disabled={submitting}>
-            {submitting ? 'Creating account…' : 'Create account'}
-          </Button>
-        </form>
+        <FormField id="password" label="Password" error={errors.password}>
+          <Input
+            id="password"
+            type="password"
+            autoComplete="new-password"
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+            aria-invalid={Boolean(errors.password)}
+          />
+        </FormField>
 
-        <p className="text-muted-foreground mt-4 text-center text-sm">
-          Already have an account?{' '}
-          <Link
-            href="/login"
-            className="text-primary font-medium underline-offset-4 hover:underline"
-          >
-            Log in
-          </Link>
-        </p>
-      </CardContent>
-    </Card>
+        <Button type="submit" className="h-11 w-full" disabled={submitting}>
+          {submitting ? 'Creating account…' : 'Continue with email'}
+        </Button>
+      </form>
+
+      <p className="text-muted-foreground mt-6 text-xs leading-relaxed">
+        By joining you agree to keep chat and work on Magobo. Your avatar can become your CV after onboarding.
+      </p>
+    </div>
   );
 }

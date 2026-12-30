@@ -1,3 +1,5 @@
+import type { AvatarCharacterConfig } from '../constants/avatar';
+
 /** Public-facing service category for profile/gig selection. */
 export interface PublicCategory {
   id: string;
@@ -35,14 +37,7 @@ export interface PublicUserProfile extends PublicTrustStats {
   expertiseLevel: string;
   educationNote: string | null;
   avatarStyle: string;
-  avatarConfig: {
-    skin: string;
-    hair: string;
-    hairColor: string;
-    face: string;
-    outfit: string;
-    accessory: string;
-  };
+  avatarConfig: AvatarCharacterConfig;
   onboardingCompleted: boolean;
   yearsOfExperience: number | null;
   availability: string;

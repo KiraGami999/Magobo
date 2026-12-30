@@ -4,11 +4,9 @@ import {
   Briefcase,
   CalendarDays,
   Cpu,
-  Hammer,
   Home,
   Palette,
   Truck,
-  UserRound,
 } from 'lucide-react';
 
 export interface MarketingCategory {
@@ -19,7 +17,7 @@ export interface MarketingCategory {
   icon: LucideIcon;
 }
 
-/** Homepage category grid — matches the Magobo marketplace design. */
+/** Public category shortcuts — names match seeded parent categories. */
 export const MARKETING_CATEGORIES: MarketingCategory[] = [
   {
     name: 'Education',
@@ -43,45 +41,31 @@ export const MARKETING_CATEGORIES: MarketingCategory[] = [
     icon: Home,
   },
   {
-    name: 'Transportation',
+    name: 'Transport & Delivery',
     slug: 'transport-delivery',
     description: 'Drivers, deliveries, moving and logistics.',
     servicesLabel: 'Moving & logistics',
     icon: Truck,
   },
   {
-    name: 'Creative',
+    name: 'Creative & Design',
     slug: 'creative-design',
     description: 'Design, photography, video and writing.',
     servicesLabel: 'Design & content',
     icon: Palette,
   },
   {
-    name: 'Business',
+    name: 'Professional Services',
     slug: 'professional-services',
     description: 'Consulting, accounting, marketing and admin.',
     servicesLabel: 'Consulting & admin',
     icon: Briefcase,
   },
   {
-    name: 'Construction',
-    slug: 'construction',
-    description: 'Carpentry, masonry, roofing and site work.',
-    servicesLabel: 'Build & site work',
-    icon: Hammer,
-  },
-  {
-    name: 'Events',
+    name: 'Events & Hospitality',
     slug: 'events-hospitality',
     description: 'Catering, MCs, décor, sound and staffing.',
     servicesLabel: 'Catering & events',
     icon: CalendarDays,
-  },
-  {
-    name: 'Personal Services',
-    slug: 'personal-services',
-    description: 'Care, fitness, styling and errands.',
-    servicesLabel: 'Care & errands',
-    icon: UserRound,
   },
 ];

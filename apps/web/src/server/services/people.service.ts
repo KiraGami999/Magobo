@@ -34,14 +34,6 @@ export async function discoverPeople(input: DiscoverPeopleInput): Promise<Pagina
           ...(skill ? { skills: { has: skill } } : {}),
         },
       },
-      ...(q
-        ? {
-            OR: [
-              { fullName: { contains: q, mode: 'insensitive' } },
-              { userProfile: { is: { headline: { contains: q, mode: 'insensitive' } } } },
-            ],
-          }
-        : {}),
     },
     select: {
       id: true,
@@ -75,6 +67,13 @@ export async function discoverPeople(input: DiscoverPeopleInput): Promise<Pagina
       sponsored: PLAN_RANK[plan] > 0,
       mapVisible: profile?.mapVisible ?? false,
     };
+  }).filter((card) => {
+    if (!q) return true;
+    const haystack = [card.fullName, card.headline, card.city, ...card.skills]
+      .filter(Boolean)
+      .join(' ')
+      .toLowerCase();
+    return haystack.includes(q.toLowerCase());
   });
 
   cards.sort((a, b) => {

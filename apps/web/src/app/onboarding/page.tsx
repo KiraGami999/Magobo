@@ -8,14 +8,16 @@ import {
   EXPERTISE_COPY,
   EXPERTISE_LEVELS,
   goboOnboardingSchema,
+  parseAvatarConfig,
   type AvatarCharacterConfig,
   type ExpertiseLevel,
+  type OwnProfile,
 } from '@magobo/shared';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { AvatarCustomizer } from '@/components/magobo/avatar-customizer';
 import { FormField } from '@/components/magobo/form-field';
-import { apiPost } from '@/lib/api-client';
+import { apiGet, apiPost } from '@/lib/api-client';
 import { useCurrentUser } from '@/lib/use-current-user';
 import { cn } from '@/lib/utils';
 
@@ -34,6 +36,23 @@ export default function GoboOnboardingPage() {
   useEffect(() => {
     if (!loading && !user) router.replace('/login');
   }, [loading, user, router]);
+
+  useEffect(() => {
+    if (!user) return;
+    void apiGet<{ profile: OwnProfile }>('/api/profile/me').then((response) => {
+      if (!response.success || !response.data.profile.userProfile) return;
+      const profile = response.data.profile.userProfile;
+      setAvatarConfig(parseAvatarConfig(profile.avatarConfig));
+      if (profile.headline) setHeadline(profile.headline);
+      if (profile.location.city) setCity(profile.location.city);
+      if (profile.skills.length > 0) setSkills(profile.skills.join(', '));
+      if (EXPERTISE_LEVELS.includes(profile.expertiseLevel as ExpertiseLevel)) {
+        setExpertiseLevel(profile.expertiseLevel as ExpertiseLevel);
+      }
+      if (profile.educationNote) setEducationNote(profile.educationNote);
+      setMapVisible(profile.mapVisible);
+    });
+  }, [user]);
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault();
@@ -72,8 +91,7 @@ export default function GoboOnboardingPage() {
         <p className="text-primary text-xs font-semibold tracking-[0.18em] uppercase">Gobo onboarding</p>
         <h1 className="mt-2 text-3xl font-semibold tracking-tight">Build your Gobo character</h1>
         <p className="text-muted-foreground mt-2 text-sm sm:text-base">
-          Like Snapchat Bitmoji — customise a face that stands for your CV on the map. Student or PhD, luso or
-          ukatswiri, both belong.
+          Mix eyes, hair, skin, and clothes until the character feels like you. This face is your CV on the map.
         </p>
       </div>
 
